@@ -1,0 +1,80 @@
+import { lazy, Suspense } from 'react';
+import { Outlet, Route, Routes } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import ProtectedRoute from './components/ProtectedRoute';
+import AdminLayout from './components/AdminLayout';
+import ScrollToTop from './components/ScrollToTop';
+import { FullScreenSpinner } from './components/Spinner';
+
+import Home from './pages/Home';
+import About from './pages/About';
+import Projects from './pages/Projects';
+import News from './pages/News';
+import Contact from './pages/Contact';
+import Donate from './pages/Donate';
+import Prize from './pages/Prize';
+import NotFound from './pages/NotFound';
+
+const Login = lazy(() => import('./pages/admin/Login'));
+const Dashboard = lazy(() => import('./pages/admin/Dashboard'));
+const ManageProjects = lazy(() => import('./pages/admin/ManageProjects'));
+const ManageNews = lazy(() => import('./pages/admin/ManageNews'));
+const ManageMessages = lazy(() => import('./pages/admin/ManageMessages'));
+const ManageContent = lazy(() => import('./pages/admin/ManageContent'));
+
+function PublicLayout() {
+  return (
+    <div className="flex min-h-screen flex-col">
+      <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">
+        Aller au contenu
+      </a>
+      <Navbar />
+      <main id="contenu" className="flex-1">
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <>
+      <ScrollToTop />
+      <Suspense fallback={<FullScreenSpinner />}>
+        <Routes>
+          {/* Front-office */}
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/a-propos" element={<About />} />
+            <Route path="/actions" element={<Projects />} />
+            <Route path="/prix-therese-ndelela" element={<Prize />} />
+            <Route path="/actualites" element={<News />} />
+            <Route path="/actualites/:slug" element={<News />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/don" element={<Donate />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+
+          {/* Back-office */}
+          <Route path="/admin/login" element={<Login />} />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute>
+                <AdminLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<Dashboard />} />
+            <Route path="contenus" element={<ManageContent />} />
+            <Route path="projets" element={<ManageProjects />} />
+            <Route path="actualites" element={<ManageNews />} />
+            <Route path="messages" element={<ManageMessages />} />
+          </Route>
+        </Routes>
+      </Suspense>
+    </>
+  );
+}
