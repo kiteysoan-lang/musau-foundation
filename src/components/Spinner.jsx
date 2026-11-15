@@ -1,8 +1,9 @@
 import { Loader2 } from 'lucide-react';
 
 export function Spinner({ label = 'Chargement…', className = '' }) {
+  const color = className.includes('text-') ? '' : 'text-navy-700';
   return (
-    <div className={`flex items-center justify-center gap-3 py-16 text-navy-700 ${className}`} role="status" aria-live="polite">
+    <div className={`flex items-center justify-center gap-3 py-16 ${color} ${className}`} role="status" aria-live="polite">
       <Loader2 className="h-6 w-6 animate-spin" aria-hidden="true" />
       <span className="text-sm font-medium">{label}</span>
     </div>

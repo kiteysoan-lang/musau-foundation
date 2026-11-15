@@ -1,8 +1,19 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone, Facebook, Instagram, Linkedin } from 'lucide-react';
+import { useSiteContent } from '../hooks/useSiteContent';
+
+const isUrl = (v) => typeof v === 'string' && /^https?:\/\//i.test(v.trim());
 
 export default function Footer() {
+  const { content: c } = useSiteContent('contact');
   const year = new Date().getFullYear();
+
+  const socials = [
+    { key: 'facebook', label: 'Facebook', Icon: Facebook },
+    { key: 'instagram', label: 'Instagram', Icon: Instagram },
+    { key: 'linkedin', label: 'LinkedIn', Icon: Linkedin },
+  ].filter((s) => isUrl(c[s.key]));
+
   return (
     <footer className="bg-navy-900 text-navy-100">
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
@@ -10,10 +21,7 @@ export default function Footer() {
           <div className="inline-block rounded-xl bg-white p-2">
             <img src="/logo.jpeg" alt="Musau Foundation - Handicap's Helping Hands" className="h-20 w-auto" />
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-navy-200">
-            Association sans but lucratif engagée pour la dignité, l'éducation et l'autonomie des familles
-            vulnérables en République démocratique du Congo.
-          </p>
+          <p className="mt-4 text-sm leading-relaxed text-navy-200">{c.footer_text}</p>
         </div>
 
         <div>
@@ -24,6 +32,8 @@ export default function Footer() {
             <li><Link className="hover:text-sun-400" to="/actions">Nos actions</Link></li>
             <li><Link className="hover:text-sun-400" to="/prix-therese-ndelela">Prix Thérèse Ndelela</Link></li>
             <li><Link className="hover:text-sun-400" to="/actualites">Actualités</Link></li>
+            <li><Link className="hover:text-sun-400" to="/evenements">Événements à venir</Link></li>
+            <li><Link className="hover:text-sun-400" to="/musau-tv">Musau TV</Link></li>
             <li><Link className="hover:text-sun-400" to="/don">Faire un don</Link></li>
           </ul>
         </div>
@@ -31,20 +41,26 @@ export default function Footer() {
         <div>
           <h3 className="text-base font-bold text-white">Contact</h3>
           <ul className="mt-4 space-y-3 text-sm">
-            <li className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> Kinshasa, République démocratique du Congo</li>
-            <li className="flex items-center gap-2"><Phone className="h-4 w-4 shrink-0" aria-hidden="true" /> +243 000 000 000</li>
-            <li className="flex items-center gap-2"><Mail className="h-4 w-4 shrink-0" aria-hidden="true" /> contact@fondationmusau.org</li>
+            {c.address && <li className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> {c.address}</li>}
+            {c.phone && <li className="flex items-center gap-2"><Phone className="h-4 w-4 shrink-0" aria-hidden="true" /> {c.phone}</li>}
+            {c.email && <li className="flex items-center gap-2"><Mail className="h-4 w-4 shrink-0" aria-hidden="true" /> <a href={`mailto:${c.email}`} className="hover:text-sun-400">{c.email}</a></li>}
           </ul>
         </div>
 
         <div>
-          <h3 className="text-base font-bold text-white">Suivez-nous</h3>
-          <div className="mt-4 flex gap-3">
-            <a href="#" aria-label="Facebook" className="rounded-full bg-navy-800 p-2.5 hover:bg-sun-500 hover:text-navy-900"><Facebook className="h-5 w-5" /></a>
-            <a href="#" aria-label="Instagram" className="rounded-full bg-navy-800 p-2.5 hover:bg-sun-500 hover:text-navy-900"><Instagram className="h-5 w-5" /></a>
-            <a href="#" aria-label="LinkedIn" className="rounded-full bg-navy-800 p-2.5 hover:bg-sun-500 hover:text-navy-900"><Linkedin className="h-5 w-5" /></a>
-          </div>
-          <Link to="/admin/login" className="mt-6 inline-block text-xs text-navy-200 underline hover:text-white">
+          {socials.length > 0 && (
+            <>
+              <h3 className="text-base font-bold text-white">Suivez-nous</h3>
+              <div className="mt-4 flex gap-3">
+                {socials.map(({ key, label, Icon }) => (
+                  <a key={key} href={c[key].trim()} target="_blank" rel="noopener noreferrer" aria-label={label} className="rounded-full bg-navy-800 p-2.5 hover:bg-sun-500 hover:text-navy-900">
+                    <Icon className="h-5 w-5" />
+                  </a>
+                ))}
+              </div>
+            </>
+          )}
+          <Link to="/admin/login" className={`${socials.length ? 'mt-6' : ''} inline-block text-xs text-navy-200 underline hover:text-white`}>
             Espace administration
           </Link>
         </div>

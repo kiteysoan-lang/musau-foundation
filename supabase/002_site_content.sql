@@ -11,6 +11,7 @@ create table if not exists public.site_content (
   content text,
   quote text,
   image_url text,
+  data jsonb not null default '{}'::jsonb,
   updated_by uuid references public.profiles(id) on delete set null,
   updated_at timestamptz not null default now()
 );

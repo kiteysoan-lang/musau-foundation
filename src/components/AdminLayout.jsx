@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { FolderKanban, LayoutDashboard, LogOut, Mail, Menu, Newspaper, X, ExternalLink, FileText } from 'lucide-react';
+import { FolderKanban, LayoutDashboard, LogOut, Mail, Menu, Newspaper, X, ExternalLink, FileText, CalendarDays, Tv } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const items = [
@@ -8,6 +8,8 @@ const items = [
   { to: '/admin/contenus', label: 'Contenus du site', icon: FileText },
   { to: '/admin/projets', label: 'Projets', icon: FolderKanban },
   { to: '/admin/actualites', label: 'Actualités', icon: Newspaper },
+  { to: '/admin/evenements', label: 'Événements', icon: CalendarDays },
+  { to: '/admin/videos', label: 'Musau TV', icon: Tv },
   { to: '/admin/messages', label: 'Messages', icon: Mail },
 ];
 

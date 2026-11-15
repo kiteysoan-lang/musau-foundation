@@ -15,7 +15,7 @@ npm run dev
 1. Créez un projet sur https://supabase.com
 2. Ouvrez **SQL Editor** et exécutez tout le fichier `supabase/schema.sql`
    (tables, triggers, RLS, bucket Storage `media`, contenus éditables).
-   Si la base existait déjà, exécutez uniquement `supabase/002_site_content.sql`.
+   Si la base existait déjà, exécutez dans l'ordre `supabase/002_site_content.sql` puis `supabase/003_site_content_data.sql` puis `supabase/004_events_videos.sql`.
 3. **Authentication > Users > Add user** : créez le compte administrateur.
 4. Promouvez-le :
    ```sql
@@ -46,11 +46,31 @@ et définissez les variables `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY`.
 
 ## Contenus éditables
 
-Dans `/admin/contenus` : section « Maman Nathalie Musau » (accueil) et page « Prix Thérèse Ndelela »
-(titre, sous-titre, texte, citation, photo). Les administrateurs connectés voient aussi un bouton
-« Modifier cette section » directement sur le site public.
+Dans `/admin/contenus`, toutes les rubriques se modifient (textes et photos) :
+hero (texte + photo), Maman Nathalie Musau, trois engagements, titres et appel au don de l'accueil,
+page À propos, page Prix Thérèse Ndelela, page Don (Mobile Money, banque), coordonnées / réseaux
+sociaux / pied de page, en-têtes des pages Actions et Actualités. Les projets, articles et messages
+ont leurs propres écrans. Les administrateurs connectés voient aussi un bouton « Modifier cette
+section » sur le site public. Les champs de chaque rubrique sont déclarés dans
+`src/lib/defaultContent.js` : pour ajouter un champ, ajoutez-le simplement à la liste.
 
 ## Charte graphique
 
 Palette tirée du logo : `navy` (bleu du texte), `sun` (orange du t-shirt), `earth` (brun des mains)
 dans `tailwind.config.js`. Logo : `public/logo.jpeg`.
+
+## Événements et Musau TV
+
+- **Événements** : `/admin/evenements` (date, lieu, lien, image, brouillon/publié). Les prochains événements
+  apparaissent sur l'accueil et sur `/evenements` ; les passés sont rangés dans « Événements passés ».
+- **Musau TV** (`/musau-tv`, style Netflix) : `/admin/videos`.
+  - *Ajout manuel* : collez un lien YouTube, indiquez titre et rangée (catégorie).
+  - *Synchronisation automatique* : renseignez l'identifiant de la chaîne (UC…) dans
+    Contenus du site > Page Musau TV, déployez la fonction, puis cliquez sur « Synchroniser la chaîne » :
+    ```bash
+    supabase login
+    supabase link --project-ref VOTRE_REF
+    supabase functions deploy sync-youtube
+    ```
+    La fonction lit le flux RSS public de la chaîne (les ~15 dernières vidéos, sans clé API), est réservée
+    aux administrateurs et n'écrase jamais une vidéo déjà importée. Étoile = vidéo à la une.

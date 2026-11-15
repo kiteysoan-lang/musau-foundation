@@ -1,50 +1,40 @@
 import { Link } from 'react-router-dom';
 import { Eye, Flag, HeartHandshake, Scale, ShieldCheck } from 'lucide-react';
+import { useSiteContent } from '../hooks/useSiteContent';
 import PageHeader from '../components/PageHeader';
+import { Spinner } from '../components/Spinner';
 
-const values = [
-  { icon: HeartHandshake, title: 'Compassion', text: "Écouter d'abord, agir ensuite, avec respect pour chaque personne accompagnée." },
-  { icon: ShieldCheck, title: 'Transparence', text: 'Rendre compte de chaque don reçu et de son utilisation sur le terrain.' },
-  { icon: Scale, title: 'Équité', text: "Servir les plus vulnérables sans distinction d'origine, de religion ou de condition." },
-];
+const valueIcons = [HeartHandshake, ShieldCheck, Scale];
 
 export default function About() {
+  const { content: c, loading } = useSiteContent('about');
+  if (loading) return <Spinner className="min-h-[60vh]" />;
+
+  const paragraphs = (c.content || '').split(/\n{2,}/).filter(Boolean);
+
   return (
     <>
-      <PageHeader
-        title="Une fondation née de l'engagement d'une femme pour sa communauté"
-        subtitle="La Fondation Musau ASBL agit en République démocratique du Congo auprès des familles qui n'ont personne vers qui se tourner."
-      />
+      <PageHeader title={c.title} subtitle={c.subtitle} editSection="about" />
 
       <section className="py-16">
         <div className="container-page grid gap-12 lg:grid-cols-5">
           <div className="lg:col-span-3">
-            <h2 className="text-3xl font-extrabold text-navy-800">Notre histoire</h2>
+            <h2 className="text-3xl font-extrabold text-navy-800">{c.history_title}</h2>
             <div className="mt-5 space-y-4 text-lg leading-relaxed text-slate-700">
-              <p>
-                La Fondation Musau est née d'un constat simple : trop de familles congolaises n'ont pas accès aux
-                besoins essentiels, à l'école ou à une activité qui leur permette de vivre dignement.
-              </p>
-              <p>
-                Portée par Maman Nathalie Musau, la fondation s'est constituée en association sans but lucratif
-                pour structurer ses actions, mobiliser des partenaires et garantir une gestion rigoureuse des
-                ressources confiées par ses donateurs.
-              </p>
-              <p>
-                Aujourd'hui, elle conduit des projets d'éducation, de solidarité et d'autonomie économique,
-                en lien étroit avec les communautés qui en sont les premières actrices.
-              </p>
+              {paragraphs.map((p, i) => (
+                <p key={i} className="whitespace-pre-line">{p}</p>
+              ))}
             </div>
           </div>
 
           <aside className="lg:col-span-2">
-            <div className="rounded-2xl bg-navy-50 p-7">
-              <h3 className="text-xl font-bold text-navy-800">Maman Nathalie Musau</h3>
-              <p className="text-sm font-medium text-navy-600">Fondatrice</p>
-              <p className="mt-4 text-sm leading-relaxed text-slate-700">
-                Femme de foi et d'action, Maman Nathalie Musau a consacré son engagement au service des familles
-                les plus fragiles. Sa conviction : la dignité se construit en donnant à chacun les moyens d'avancer.
-              </p>
+            <div className="overflow-hidden rounded-2xl bg-navy-50">
+              {c.image_url && <img src={c.image_url} alt={c.founder_name} className="aspect-[4/5] w-full object-cover" />}
+              <div className="p-7">
+                <h3 className="text-xl font-bold text-navy-800">{c.founder_name}</h3>
+                <p className="text-sm font-medium text-navy-600">{c.founder_role}</p>
+                <p className="mt-4 text-sm leading-relaxed text-slate-700">{c.founder_text}</p>
+              </div>
             </div>
           </aside>
         </div>
@@ -55,33 +45,30 @@ export default function About() {
           <div className="rounded-2xl bg-white p-8">
             <Flag className="h-8 w-8 text-sun-600" aria-hidden="true" />
             <h2 className="mt-4 text-2xl font-extrabold text-navy-800">Notre mission</h2>
-            <p className="mt-3 leading-relaxed text-slate-700">
-              Améliorer les conditions de vie des familles vulnérables en soutenant l'éducation des enfants,
-              l'accompagnement social et la création d'activités génératrices de revenus.
-            </p>
+            <p className="mt-3 leading-relaxed text-slate-700">{c.mission}</p>
           </div>
           <div className="rounded-2xl bg-white p-8">
             <Eye className="h-8 w-8 text-sun-600" aria-hidden="true" />
             <h2 className="mt-4 text-2xl font-extrabold text-navy-800">Notre vision</h2>
-            <p className="mt-3 leading-relaxed text-slate-700">
-              Une société congolaise où chaque enfant étudie, chaque famille mange à sa faim et chaque
-              communauté dispose des moyens de construire son avenir.
-            </p>
+            <p className="mt-3 leading-relaxed text-slate-700">{c.vision}</p>
           </div>
         </div>
       </section>
 
       <section className="py-16">
         <div className="container-page">
-          <h2 className="text-3xl font-extrabold text-navy-800">Les valeurs qui nous guident</h2>
+          <h2 className="text-3xl font-extrabold text-navy-800">{c.values_title}</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {values.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="border-l-4 border-sun-500 pl-5">
-                <Icon className="h-6 w-6 text-navy-700" aria-hidden="true" />
-                <h3 className="mt-2 text-xl font-bold text-navy-800">{title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-slate-700">{text}</p>
-              </div>
-            ))}
+            {[1, 2, 3].map((n) => {
+              const Icon = valueIcons[n - 1];
+              return (
+                <div key={n} className="border-l-4 border-sun-500 pl-5">
+                  <Icon className="h-6 w-6 text-navy-700" aria-hidden="true" />
+                  <h3 className="mt-2 text-xl font-bold text-navy-800">{c[`v${n}_title`]}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-700">{c[`v${n}_text`]}</p>
+                </div>
+              );
+            })}
           </div>
           <div className="mt-12 flex flex-wrap gap-3">
             <Link to="/actions" className="btn-primary">Voir nos actions</Link>

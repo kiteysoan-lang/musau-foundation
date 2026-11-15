@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { errorMessage, formatDate } from '../lib/utils';
+import { useSiteContent } from '../hooks/useSiteContent';
 import PageHeader from '../components/PageHeader';
 import { EmptyState, ErrorBox, Spinner } from '../components/Spinner';
 
@@ -64,6 +65,7 @@ function PostDetail({ slug }) {
 }
 
 function PostList() {
+  const { content: hd } = useSiteContent('headers');
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -92,7 +94,7 @@ function PostList() {
 
   return (
     <>
-      <PageHeader title="Actualités" subtitle="Suivez la vie de la fondation, nos réalisations et les témoignages de celles et ceux que nous accompagnons." />
+      <PageHeader title={hd.news_title} subtitle={hd.news_subtitle} editSection="headers" />
       <section className="py-12">
         <div className="container-page">
           {loading && <Spinner />}

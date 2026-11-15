@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { CheckCircle2, Loader2, Mail, MapPin, Phone } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { errorMessage, isValidEmail } from '../lib/utils';
+import { useSiteContent } from '../hooks/useSiteContent';
 import PageHeader from '../components/PageHeader';
 
 const initial = { name: '', email: '', subject: '', message: '', website: '' };
 
 export default function Contact() {
+  const { content: c } = useSiteContent('contact');
   const [form, setForm] = useState(initial);
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
@@ -47,7 +49,7 @@ export default function Contact() {
 
   return (
     <>
-      <PageHeader title="Écrivez-nous" subtitle="Une question, une proposition de partenariat, une envie de rejoindre l'aventure ? Notre équipe vous répond." />
+      <PageHeader title={c.title} subtitle={c.subtitle} editSection="contact" />
       <section className="py-14">
         <div className="container-page grid gap-12 lg:grid-cols-5">
           <div className="lg:col-span-3">
@@ -96,9 +98,9 @@ export default function Contact() {
             <div className="rounded-2xl bg-mist p-6">
               <h2 className="text-xl font-bold text-navy-800">Nos coordonnées</h2>
               <ul className="mt-4 space-y-4 text-sm text-slate-700">
-                <li className="flex gap-3"><MapPin className="h-5 w-5 shrink-0 text-navy-600" aria-hidden="true" /> Kinshasa, République démocratique du Congo</li>
-                <li className="flex gap-3"><Phone className="h-5 w-5 shrink-0 text-navy-600" aria-hidden="true" /> +243 000 000 000</li>
-                <li className="flex gap-3"><Mail className="h-5 w-5 shrink-0 text-navy-600" aria-hidden="true" /> contact@fondationmusau.org</li>
+                {c.address && <li className="flex gap-3"><MapPin className="h-5 w-5 shrink-0 text-navy-600" aria-hidden="true" /> {c.address}</li>}
+                {c.phone && <li className="flex gap-3"><Phone className="h-5 w-5 shrink-0 text-navy-600" aria-hidden="true" /> {c.phone}</li>}
+                {c.email && <li className="flex gap-3"><Mail className="h-5 w-5 shrink-0 text-navy-600" aria-hidden="true" /> {c.email}</li>}
               </ul>
             </div>
           </aside>

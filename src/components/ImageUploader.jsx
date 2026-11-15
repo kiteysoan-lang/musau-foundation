@@ -5,7 +5,7 @@ import { ImagePlus, Trash2 } from 'lucide-react';
  * Sélecteur d'image avec aperçu. Ne téléverse rien lui-même :
  * il remonte le fichier choisi (onFileChange) et l'état de suppression (onRemove).
  */
-export default function ImageUploader({ currentUrl, file, onFileChange, onRemove, removed }) {
+export default function ImageUploader({ currentUrl, file, onFileChange, onRemove, removed, label = 'Image' }) {
   const inputRef = useRef(null);
   const [preview, setPreview] = useState(null);
 
@@ -23,7 +23,7 @@ export default function ImageUploader({ currentUrl, file, onFileChange, onRemove
 
   return (
     <div>
-      <span className="label">Image</span>
+      <span className="label">{label}</span>
       <div className="flex flex-wrap items-center gap-4">
         <div className="flex h-28 w-40 items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-300 bg-mist">
           {shown ? <img src={shown} alt="Aperçu" className="h-full w-full object-cover" /> : <ImagePlus className="h-8 w-8 text-slate-400" aria-hidden="true" />}

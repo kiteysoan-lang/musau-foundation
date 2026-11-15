@@ -39,3 +39,36 @@ export function errorMessage(error, fallback = 'Une erreur est survenue. Réessa
   if (msg.includes('Failed to fetch')) return 'Connexion impossible. Vérifiez votre réseau.';
   return msg || fallback;
 }
+
+export function formatTime(value) {
+  if (!value) return '';
+  return new Date(value).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+}
+
+/** ISO -> valeur pour <input type="datetime-local"> (heure locale). */
+export function toLocalInput(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+export function isHttpUrl(v) {
+  return typeof v === 'string' && /^https?:\/\/\S+$/i.test(v.trim());
+}
+
+/** Extrait l'identifiant d'une vidéo YouTube (watch, youtu.be, embed, shorts, live ou ID brut). */
+export function extractYouTubeId(input) {
+  if (!input) return null;
+  const v = input.trim();
+  if (/^[\w-]{11}$/.test(v)) return v;
+  try {
+    const u = new URL(v);
+    if (u.hostname.includes('youtu.be')) return u.pathname.slice(1, 12) || null;
+    if (u.searchParams.get('v')) return u.searchParams.get('v').slice(0, 11);
+    const m = u.pathname.match(/\/(embed|shorts|live|v)\/([\w-]{11})/);
+    return m ? m[2] : null;
+  } catch {
+    return null;
+  }
+}

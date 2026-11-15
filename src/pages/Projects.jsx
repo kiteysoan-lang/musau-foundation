@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '../lib/supabaseClient';
 import { errorMessage } from '../lib/utils';
+import { useSiteContent } from '../hooks/useSiteContent';
 import PageHeader from '../components/PageHeader';
 import ProjectCard from '../components/ProjectCard';
 import { EmptyState, ErrorBox, Spinner } from '../components/Spinner';
@@ -12,6 +13,7 @@ const filters = [
 ];
 
 export default function Projects() {
+  const { content: hd } = useSiteContent('headers');
   const [projects, setProjects] = useState([]);
   const [filter, setFilter] = useState('all');
   const [loading, setLoading] = useState(true);
@@ -42,7 +44,7 @@ export default function Projects() {
 
   return (
     <>
-      <PageHeader title="Nos actions sur le terrain" subtitle="Découvrez les projets que nous menons et ceux que nous avons menés à terme grâce à nos soutiens." />
+      <PageHeader title={hd.projects_title} subtitle={hd.projects_subtitle} editSection="headers" />
       <section className="py-12">
         <div className="container-page">
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filtrer les projets par statut">

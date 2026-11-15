@@ -1,5 +1,6 @@
 import { useSiteContent } from '../hooks/useSiteContent';
 import EditShortcut from './EditShortcut';
+import Watermark from './Watermark';
 import { Spinner } from './Spinner';
 
 export default function FounderSection() {
@@ -7,7 +8,7 @@ export default function FounderSection() {
 
   if (loading) {
     return (
-      <section className="bg-white py-16">
+      <section className="bg-sun-100 py-16">
         <Spinner />
       </section>
     );
@@ -17,10 +18,11 @@ export default function FounderSection() {
   const paragraphs = (content.content || '').split(/\n{2,}/).filter(Boolean);
 
   return (
-    <section className="bg-white py-16 sm:py-20" aria-labelledby="fondatrice-titre">
-      <div className="container-page grid items-center gap-10 lg:grid-cols-5 lg:gap-14">
+    <section className="relative overflow-hidden bg-sun-100 py-16 sm:py-20" aria-labelledby="fondatrice-titre">
+      <Watermark tone="dark" />
+      <div className="container-page relative grid items-center gap-10 lg:grid-cols-5 lg:gap-14">
         <div className="lg:col-span-2">
-          <div className="mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl bg-navy-50 lg:max-w-none">
+          <div className="mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl bg-white shadow-lg lg:max-w-none">
             {content.image_url ? (
               <img src={content.image_url} alt={content.title} className="h-full w-full object-cover" />
             ) : (

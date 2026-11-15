@@ -1,15 +1,79 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { CalendarDays, ChevronDown, Heart, Menu, Newspaper, Tv, X } from 'lucide-react';
 
-const links = [
+const mainLinks = [
   { to: '/', label: 'Accueil', end: true },
   { to: '/a-propos', label: 'À propos' },
   { to: '/actions', label: 'Actions' },
   { to: '/prix-therese-ndelela', label: 'Prix Thérèse Ndelela' },
-  { to: '/actualites', label: 'Actualités' },
-  { to: '/contact', label: 'Contact' },
 ];
+
+const mediaLinks = [
+  { to: '/actualites', label: 'Actualités', hint: 'Articles et nouvelles', icon: Newspaper },
+  { to: '/evenements', label: 'Événements à venir', hint: 'Les prochains rendez-vous', icon: CalendarDays },
+  { to: '/musau-tv', label: 'Musau TV', hint: 'Nos vidéos YouTube', icon: Tv },
+];
+
+const linkClass = ({ isActive }) =>
+  `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+    isActive ? 'bg-navy-50 text-navy-700' : 'text-slate-700 hover:bg-mist hover:text-navy-700'
+  }`;
+
+function MediaMenu() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  const { pathname } = useLocation();
+  const active = mediaLinks.some((l) => pathname.startsWith(l.to));
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onDown = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+    };
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, []);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className={`flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+          active || open ? 'bg-navy-50 text-navy-700' : 'text-slate-700 hover:bg-mist hover:text-navy-700'
+        }`}
+      >
+        Médias <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+      </button>
+      {open && (
+        <div role="menu" className="absolute left-0 top-full z-50 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+          {mediaLinks.map(({ to, label, hint, icon: Icon }) => (
+            <Link key={to} to={to} role="menuitem" className="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-navy-50">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-100 text-navy-700">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-navy-800">{label}</span>
+                <span className="block text-xs text-slate-500">{hint}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -19,11 +83,6 @@ export default function Navbar() {
     setOpen(false);
   }, [location.pathname]);
 
-  const linkClass = ({ isActive }) =>
-    `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-      isActive ? 'bg-navy-50 text-navy-700' : 'text-slate-700 hover:bg-mist hover:text-navy-700'
-    }`;
-
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       <nav className="container-page flex h-[72px] items-center justify-between" aria-label="Navigation principale">
@@ -32,13 +91,15 @@ export default function Navbar() {
         </Link>
 
         <div className="hidden items-center gap-1 xl:flex">
-          {links.map((l) => (
+          {mainLinks.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.end} className={linkClass}>
               {l.label}
             </NavLink>
           ))}
-          <Link to="/don" className="btn-accent ml-3 !py-2">
-            Faire un don
+          <MediaMenu />
+          <NavLink to="/contact" className={linkClass}>Contact</NavLink>
+          <Link to="/don" className="btn-donate ml-3 !py-2.5">
+            <Heart className="h-4 w-4" fill="currentColor" aria-hidden="true" /> Faire un don
           </Link>
         </div>
 
@@ -55,15 +116,22 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-slate-200 bg-white xl:hidden">
+        <div id="mobile-menu" className="max-h-[80vh] overflow-y-auto border-t border-slate-200 bg-white xl:hidden">
           <div className="container-page flex flex-col gap-1 py-4">
-            {links.map((l) => (
+            {mainLinks.map((l) => (
               <NavLink key={l.to} to={l.to} end={l.end} className={linkClass}>
                 {l.label}
               </NavLink>
             ))}
-            <Link to="/don" className="btn-accent mt-2">
-              Faire un don
+            <p className="mt-2 px-3 text-xs font-semibold text-slate-500">Médias</p>
+            {mediaLinks.map(({ to, label, icon: Icon }) => (
+              <NavLink key={to} to={to} className={linkClass}>
+                <span className="flex items-center gap-2 pl-3"><Icon className="h-4 w-4" aria-hidden="true" /> {label}</span>
+              </NavLink>
+            ))}
+            <NavLink to="/contact" className={linkClass}>Contact</NavLink>
+            <Link to="/don" className="btn-donate mt-3">
+              <Heart className="h-4 w-4" fill="currentColor" aria-hidden="true" /> Faire un don
             </Link>
           </div>
         </div>

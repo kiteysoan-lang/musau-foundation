@@ -14,6 +14,8 @@ import News from './pages/News';
 import Contact from './pages/Contact';
 import Donate from './pages/Donate';
 import Prize from './pages/Prize';
+import Events from './pages/Events';
+import MusauTv from './pages/MusauTv';
 import NotFound from './pages/NotFound';
 
 const Login = lazy(() => import('./pages/admin/Login'));
@@ -22,6 +24,8 @@ const ManageProjects = lazy(() => import('./pages/admin/ManageProjects'));
 const ManageNews = lazy(() => import('./pages/admin/ManageNews'));
 const ManageMessages = lazy(() => import('./pages/admin/ManageMessages'));
 const ManageContent = lazy(() => import('./pages/admin/ManageContent'));
+const ManageEvents = lazy(() => import('./pages/admin/ManageEvents'));
+const ManageVideos = lazy(() => import('./pages/admin/ManageVideos'));
 
 function PublicLayout() {
   return (
@@ -50,6 +54,8 @@ export default function App() {
             <Route path="/a-propos" element={<About />} />
             <Route path="/actions" element={<Projects />} />
             <Route path="/prix-therese-ndelela" element={<Prize />} />
+            <Route path="/evenements" element={<Events />} />
+            <Route path="/musau-tv" element={<MusauTv />} />
             <Route path="/actualites" element={<News />} />
             <Route path="/actualites/:slug" element={<News />} />
             <Route path="/contact" element={<Contact />} />
@@ -69,6 +75,8 @@ export default function App() {
           >
             <Route index element={<Dashboard />} />
             <Route path="contenus" element={<ManageContent />} />
+            <Route path="evenements" element={<ManageEvents />} />
+            <Route path="videos" element={<ManageVideos />} />
             <Route path="projets" element={<ManageProjects />} />
             <Route path="actualites" element={<ManageNews />} />
             <Route path="messages" element={<ManageMessages />} />

@@ -68,11 +68,11 @@ export default function Prize() {
       <section className="bg-sun-500">
         <div className="container-page flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-center">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-extrabold text-navy-900">Une maman près de vous mérite d'être honorée ?</h2>
-            <p className="mt-2 text-navy-900/80">Racontez-nous son histoire : nous serons heureux de vous écouter.</p>
+            <h2 className="text-3xl font-extrabold text-navy-900">{content.cta_title}</h2>
+            <p className="mt-2 text-navy-900/80">{content.cta_text}</p>
           </div>
           <Link to="/contact" className="btn bg-navy-900 text-white hover:bg-navy-800">
-            <HeartHandshake className="h-5 w-5" aria-hidden="true" /> Nous écrire
+            <HeartHandshake className="h-5 w-5" aria-hidden="true" /> {content.cta_label}
           </Link>
         </div>
       </section>
