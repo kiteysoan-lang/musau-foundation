@@ -4,6 +4,31 @@
 -- Prérequis : fonction public.is_admin() créée par schema.sql.
 -- =====================================================================
 
+-- Prérequis (sans effet si déjà présents) : rendent ce script utilisable seul
+create extension if not exists "pgcrypto";
+
+create or replace function public.is_admin()
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+stable
+as $$
+begin
+  return exists (select 1 from public.profiles where id = auth.uid() and role = 'admin');
+end;
+$$;
+
+create or replace function public.set_updated_at()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
 create table if not exists public.site_content (
   key text primary key,
   title text,
@@ -71,3 +96,6 @@ Par ce prix, Maman Nathalie Musau rend hommage à sa mère et, à travers elle, 
 Leur courage, souvent silencieux, mérite d'être vu, reconnu et célébré.$$
 )
 on conflict (key) do nothing;
+
+-- Recharge le cache de schéma de l'API Supabase
+notify pgrst, 'reload schema';

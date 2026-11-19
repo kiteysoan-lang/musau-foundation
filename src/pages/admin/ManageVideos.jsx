@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Eye, EyeOff, Loader2, Pencil, Plus, RefreshCw, Star, Trash2 } from 'lucide-react';
 import { supabase } from '../../lib/supabaseClient';
 import { errorMessage, extractYouTubeId, formatDate } from '../../lib/utils';
@@ -11,6 +11,7 @@ import { EmptyState, ErrorBox, Spinner } from '../../components/Spinner';
 const emptyForm = { url: '', title: '', description: '', category: 'Général', featured: false, published: true };
 
 export default function ManageVideos() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const { get } = useSiteStore();
   const channelId = (get('tv').channel_id || '').trim();
 
@@ -51,6 +52,15 @@ export default function ManageVideos() {
   useEffect(() => {
     load();
   }, [load]);
+
+  // Raccourci « + Nouveau » : /admin/xxx?new=1 ouvre directement le formulaire de création
+  useEffect(() => {
+    if (searchParams.get('new') === '1') {
+      openCreate();
+      setSearchParams({}, { replace: true });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const sync = async () => {
     setNotice('');

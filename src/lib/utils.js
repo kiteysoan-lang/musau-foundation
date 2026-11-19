@@ -33,6 +33,10 @@ export function isValidEmail(email) {
 export function errorMessage(error, fallback = 'Une erreur est survenue. Réessayez.') {
   if (!error) return fallback;
   const msg = error.message || '';
+  if (msg.includes('schema cache') || msg.includes('Could not find the table')) {
+    const table = msg.match(/'public\.(\w+)'/)?.[1] || 'demandée';
+    return `La table « ${table} » est introuvable dans Supabase. Exécutez la migration SQL correspondante (SQL Editor), puis rechargez la page.`;
+  }
   if (msg.includes('Invalid login credentials')) return 'Email ou mot de passe incorrect.';
   if (msg.includes('row-level security')) return "Action refusée : droits administrateur requis.";
   if (msg.includes('duplicate key')) return 'Cet élément existe déjà (titre ou identifiant en double).';
@@ -71,4 +75,17 @@ export function extractYouTubeId(input) {
   } catch {
     return null;
   }
+}
+
+export function timeAgo(value) {
+  if (!value) return '';
+  const s = Math.floor((Date.now() - new Date(value).getTime()) / 1000);
+  if (s < 60) return "à l'instant";
+  const m = Math.floor(s / 60);
+  if (m < 60) return `il y a ${m} min`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `il y a ${h} h`;
+  const d = Math.floor(h / 24);
+  if (d < 30) return `il y a ${d} j`;
+  return formatDate(value);
 }

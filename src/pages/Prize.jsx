@@ -3,6 +3,7 @@ import { HeartHandshake } from 'lucide-react';
 import { useSiteContent } from '../hooks/useSiteContent';
 import EditShortcut from '../components/EditShortcut';
 import PageHeader from '../components/PageHeader';
+import PhotoGallery from '../components/PhotoGallery';
 import { ErrorBox, Spinner } from '../components/Spinner';
 
 export default function Prize() {
@@ -64,6 +65,8 @@ export default function Prize() {
           </div>
         </div>
       </section>
+
+      <PhotoGallery galleryKey="prize" title={content.gallery_title} intro={content.gallery_text} />
 
       <section className="bg-sun-500">
         <div className="container-page flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-center">

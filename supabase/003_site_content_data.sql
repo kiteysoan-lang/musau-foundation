@@ -5,3 +5,6 @@
 -- =====================================================================
 alter table public.site_content
   add column if not exists data jsonb not null default '{}'::jsonb;
+
+-- Recharge le cache de schéma de l'API Supabase
+notify pgrst, 'reload schema';

@@ -3,6 +3,31 @@
 -- À exécuter dans Supabase > SQL Editor (prérequis : schema.sql, fonctions is_admin et set_updated_at).
 -- =====================================================================
 
+-- Prérequis (sans effet si déjà présents) : rendent ce script utilisable seul
+create extension if not exists "pgcrypto";
+
+create or replace function public.is_admin()
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+stable
+as $$
+begin
+  return exists (select 1 from public.profiles where id = auth.uid() and role = 'admin');
+end;
+$$;
+
+create or replace function public.set_updated_at()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
 create table if not exists public.events (
   id uuid primary key default gen_random_uuid(),
   title text not null,
@@ -67,3 +92,6 @@ create policy "videos_update_admin" on public.videos
 drop policy if exists "videos_delete_admin" on public.videos;
 create policy "videos_delete_admin" on public.videos
   for delete using (public.is_admin());
+
+-- Recharge le cache de schéma de l'API Supabase
+notify pgrst, 'reload schema';

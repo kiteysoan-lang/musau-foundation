@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Loader2, Pencil, Plus, Trash2 } from 'lucide-react';
 import { deleteImageByUrl, supabase, uploadImage } from '../../lib/supabaseClient';
 import { errorMessage, formatDate, formatTime, isHttpUrl, toLocalInput } from '../../lib/utils';
@@ -11,6 +12,7 @@ import { EmptyState, ErrorBox, Spinner } from '../../components/Spinner';
 const emptyForm = { title: '', description: '', location: '', starts_at: '', ends_at: '', link_url: '', published: true };
 
 export default function ManageEvents() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const { user } = useAuth();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -45,6 +47,15 @@ export default function ManageEvents() {
   useEffect(() => {
     load();
   }, [load]);
+
+  // Raccourci « + Nouveau » : /admin/xxx?new=1 ouvre directement le formulaire de création
+  useEffect(() => {
+    if (searchParams.get('new') === '1') {
+      openCreate();
+      setSearchParams({}, { replace: true });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const openCreate = () => {
     setEditing(null);

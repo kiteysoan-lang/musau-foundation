@@ -29,3 +29,11 @@
   .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
 }
+
+@layer components {
+  .postbox { @apply rounded-md border border-slate-200 bg-white shadow-sm; }
+  .postbox-title { @apply flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-3 text-sm font-semibold text-slate-800; }
+  .postbox-body { @apply p-4; }
+  .admin-content h1 { @apply font-sans text-2xl font-semibold tracking-normal text-slate-800; }
+  .admin-content .rounded-2xl.bg-white { @apply rounded-md border border-slate-200; }
+}

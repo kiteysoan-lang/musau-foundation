@@ -15,7 +15,7 @@ npm run dev
 1. Créez un projet sur https://supabase.com
 2. Ouvrez **SQL Editor** et exécutez tout le fichier `supabase/schema.sql`
    (tables, triggers, RLS, bucket Storage `media`, contenus éditables).
-   Si la base existait déjà, exécutez dans l'ordre `supabase/002_site_content.sql` puis `supabase/003_site_content_data.sql` puis `supabase/004_events_videos.sql`.
+   Si la base existait déjà, exécutez dans l'ordre `supabase/002_site_content.sql` puis `supabase/003_site_content_data.sql` puis `supabase/004_events_videos.sql` puis `supabase/005_gallery.sql`.
 3. **Authentication > Users > Add user** : créez le compte administrateur.
 4. Promouvez-le :
    ```sql
@@ -74,3 +74,16 @@ dans `tailwind.config.js`. Logo : `public/logo.jpeg`.
     ```
     La fonction lit le flux RSS public de la chaîne (les ~15 dernières vidéos, sans clé API), est réservée
     aux administrateurs et n'écrase jamais une vidéo déjà importée. Étoile = vidéo à la une.
+
+## Tableau de bord d'administration
+
+Interface inspirée de WordPress / Joomla : barre d'administration (menu « + Nouveau », messages non lus,
+compte), menu latéral repliable avec badge de messages, widgets (indicateurs, messages sur 30 jours,
+messages récents, prochains événements, liste « À finaliser », brouillon rapide, derniers articles).
+
+## Galerie photos (page Prix Thérèse Ndelela)
+
+Affichée juste sous le texte de la page. Gestion dans `/admin/galerie` : envoi de plusieurs photos à la fois,
+légendes, réordonnancement (flèches), suppression. Sur le site : grille type « masonry » et visionneuse plein
+écran (flèches clavier, balayage tactile, Échap). Le titre et l'introduction se modifient dans
+Contenus du site > Page « Prix Thérèse Ndelela ».
