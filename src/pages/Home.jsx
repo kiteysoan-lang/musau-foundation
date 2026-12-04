@@ -10,6 +10,7 @@ import FounderSection from '../components/FounderSection';
 import EditShortcut from '../components/EditShortcut';
 import Watermark from '../components/Watermark';
 import HeroSlider from '../components/HeroSlider';
+import PresidentialMessageModal from '../components/PresidentialMessageModal';
 import { ErrorBox, Spinner } from '../components/Spinner';
 
 const pillarIcons = [Users, Award, Sprout];
@@ -32,7 +33,7 @@ export default function Home() {
     setError('');
     try {
       const [latest, all, done, news, newsCount] = await Promise.all([
-        supabase.from('projects').select('*').order('created_at', { ascending: false }).limit(3),
+        supabase.from('projects').select('*').eq('status', 'realise').not('image_url', 'is', null).order('created_at', { ascending: false }).limit(3),
         supabase.from('projects').select('id', { count: 'exact', head: true }),
         supabase.from('projects').select('id', { count: 'exact', head: true }).eq('status', 'realise'),
         supabase.from('posts').select('id, title, slug, excerpt, image_url, created_at').eq('published', true).order('created_at', { ascending: false }).limit(2),
@@ -91,6 +92,7 @@ export default function Home() {
 
   return (
     <>
+      <PresidentialMessageModal />
       <HeroSlider
         slides={Array.isArray(heroSlides.slides) ? heroSlides.slides : [{
           id: 'legacy-hero',
@@ -172,7 +174,7 @@ export default function Home() {
             {loading && <Spinner />}
             {!loading && error && <ErrorBox message={error} onRetry={load} />}
             {!loading && !error && projects.length === 0 && (
-              <p className="rounded-xl bg-mist p-8 text-center text-slate-600">Les premières actions seront bientôt publiées.</p>
+              <p className="rounded-xl bg-mist p-8 text-center text-slate-600">Les projets réalisés avec photos seront bientôt présentés ici.</p>
             )}
             {!loading && !error && projects.length > 0 && (
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -196,7 +198,7 @@ export default function Home() {
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               {posts.map((post) => (
                 <Link key={post.id} to={`/actualites/${post.slug || post.id}`} className="group flex gap-4 rounded-2xl bg-white p-4 hover:ring-2 hover:ring-navy-200">
-                  {post.image_url && <img src={post.image_url} alt="" loading="lazy" className="h-24 w-24 shrink-0 rounded-xl object-cover sm:h-28 sm:w-28" />}
+                  {post.image_url && <span className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-navy-50 sm:h-28 sm:w-28"><img src={post.image_url} alt="" loading="lazy" className="h-full w-full object-contain p-1" /></span>}
                   <div className="min-w-0">
                     <p className="text-xs text-slate-500">{formatDate(post.created_at)}</p>
                     <h3 className="mt-1 text-lg font-bold text-navy-800 group-hover:underline">{post.title}</h3>

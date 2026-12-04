@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { CalendarDays, ChevronDown, Heart, Menu, Newspaper, Tv, X } from 'lucide-react';
+import InstallAppButton from './InstallAppButton';
 
 const mainLinks = [
   { to: '/', label: 'Accueil', end: true },
@@ -103,16 +104,19 @@ export default function Navbar() {
           </Link>
         </div>
 
-        <button
-          type="button"
-          className="rounded-md p-2 text-navy-800 hover:bg-mist xl:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
-        >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <InstallAppButton />
+          <button
+            type="button"
+            className="rounded-md p-2 text-navy-800 hover:bg-mist xl:hidden"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </nav>
 
       {open && (

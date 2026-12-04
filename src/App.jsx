@@ -17,6 +17,7 @@ import Prize from './pages/Prize';
 import Events from './pages/Events';
 import MusauTv from './pages/MusauTv';
 import NotFound from './pages/NotFound';
+import Privacy from './pages/Privacy';
 
 const Login = lazy(() => import('./pages/admin/Login'));
 const Dashboard = lazy(() => import('./pages/admin/Dashboard'));
@@ -62,6 +63,7 @@ export default function App() {
             <Route path="/actualites/:slug" element={<News />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/don" element={<Donate />} />
+            <Route path="/confidentialite" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />
           </Route>
 

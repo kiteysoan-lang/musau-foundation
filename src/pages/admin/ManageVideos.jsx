@@ -243,7 +243,7 @@ export default function ManageVideos() {
                   <tr key={v.id} className={v.published ? '' : 'opacity-60'}>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <img src={`https://img.youtube.com/vi/${v.youtube_id}/default.jpg`} alt="" className="h-12 w-20 shrink-0 rounded object-cover" />
+                        <img src={`https://img.youtube.com/vi/${v.youtube_id}/default.jpg`} alt="" className="h-12 w-20 shrink-0 rounded bg-black object-contain" />
                         <div className="min-w-0">
                           <p className="line-clamp-2 font-semibold text-ink">{v.title}</p>
                           <p className="text-xs text-slate-500">{v.source === 'youtube' ? 'Importée de YouTube' : 'Ajoutée manuellement'}</p>

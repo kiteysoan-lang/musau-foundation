@@ -194,7 +194,7 @@ export default function ManageGallery() {
             {photos.map((p, i) => (
               <li key={p.id} className="postbox overflow-hidden">
                 <div className="relative aspect-[4/3] bg-slate-100">
-                  <img src={p.image_url} alt={p.caption || `Photo ${i + 1}`} loading="lazy" className="h-full w-full object-cover" />
+                  <img src={p.image_url} alt={p.caption || `Photo ${i + 1}`} loading="lazy" className="h-full w-full object-contain p-0.5" />
                   <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 text-xs font-semibold text-white">{i + 1}</span>
                 </div>
                 <div className="space-y-2 p-3">

@@ -10,7 +10,7 @@ export default function EventCard({ event, past = false }) {
   return (
     <article className={`flex flex-col overflow-hidden rounded-2xl bg-white ${past ? 'opacity-80' : ''}`}>
       {event.image_url && (
-        <img src={event.image_url} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
+        <img src={event.image_url} alt="" loading="lazy" className="aspect-[16/9] w-full bg-navy-50 object-contain" />
       )}
       <div className="flex flex-1 gap-4 p-5">
         <div className={`flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl text-white ${past ? 'bg-slate-500' : 'bg-navy-700'}`}>

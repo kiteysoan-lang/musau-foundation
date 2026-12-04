@@ -29,7 +29,7 @@ export default function About() {
 
           <aside className="lg:col-span-2">
             <div className="overflow-hidden rounded-2xl bg-navy-50">
-              {c.image_url && <img src={c.image_url} alt={c.founder_name} className="aspect-[4/5] w-full object-cover" />}
+              {c.image_url && <img src={c.image_url} alt={c.founder_name} className="aspect-[4/5] w-full bg-white object-contain p-3" />}
               <div className="p-7">
                 <h3 className="text-xl font-bold text-navy-800">{c.founder_name}</h3>
                 <p className="text-sm font-medium text-navy-600">{c.founder_role}</p>

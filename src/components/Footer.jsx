@@ -35,6 +35,7 @@ export default function Footer() {
             <li><Link className="hover:text-sun-400" to="/evenements">Événements à venir</Link></li>
             <li><Link className="hover:text-sun-400" to="/musau-tv">Musau TV</Link></li>
             <li><Link className="hover:text-sun-400" to="/don">Faire un don</Link></li>
+            <li><Link className="hover:text-sun-400" to="/confidentialite">Politique de confidentialité</Link></li>
           </ul>
         </div>
 

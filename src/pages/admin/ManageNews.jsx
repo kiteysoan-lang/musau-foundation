@@ -193,7 +193,7 @@ export default function ManageNews() {
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
                         <div className="h-12 w-16 shrink-0 overflow-hidden rounded-md bg-navy-50">
-                          {p.image_url && <img src={p.image_url} alt="" className="h-full w-full object-cover" />}
+                          {p.image_url && <img src={p.image_url} alt="" className="h-full w-full object-contain p-0.5" />}
                         </div>
                         <span className="font-semibold text-ink">{p.title}</span>
                       </div>

@@ -33,7 +33,7 @@ function Row({ title, items, onPlay }) {
               className="group/card w-56 shrink-0 snap-start text-left transition-transform duration-200 hover:z-10 hover:scale-105 focus-visible:scale-105 sm:w-72"
             >
               <div className="relative aspect-video overflow-hidden rounded-md bg-slate-800">
-                <img src={thumb(v.youtube_id)} alt="" loading="lazy" className="h-full w-full object-cover" />
+                <img src={thumb(v.youtube_id)} alt="" loading="lazy" className="h-full w-full bg-black object-contain" />
                 <div className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition group-hover/card:opacity-100 group-focus-visible/card:opacity-100">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-black">
                     <Play className="h-6 w-6" fill="currentColor" aria-hidden="true" />
@@ -155,7 +155,7 @@ export default function MusauTv() {
             src={heroSrc}
             alt=""
             onError={() => featured && setHeroSrc(thumb(featured.youtube_id))}
-            className="absolute inset-0 -z-10 h-full w-full object-cover opacity-60"
+            className="absolute inset-0 -z-10 h-full w-full object-contain opacity-60"
           />
         )}
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0B0F14] via-[#0B0F14]/50 to-transparent" />

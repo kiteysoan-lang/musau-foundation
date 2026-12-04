@@ -60,6 +60,16 @@ activation, ordre, image, titre, badge/date et texte. Les diapositives utilisent
 n'est nécessaire. Si aucune diapositive n'a encore été enregistrée, le contenu de l'ancienne bannière
 est repris comme première diapositive.
 
+Les photos de contenu sont affichées en entier dans leurs cadres, sans recadrage. Sur l'accueil,
+la rubrique « Nos dernières actions » présente les trois projets réalisés les plus récents pour lesquels
+une photo a été renseignée. Le bouton « Installer l'application » est proposé dans la barre de navigation
+et déclenche l'invite d'installation PWA lorsque le navigateur la prend en charge.
+
+La page publique `/confidentialite` décrit les données du formulaire de contact, les services techniques
+utilisés et les moyens de nous contacter pour une demande relative aux données personnelles.
+Un message de la Présidente s'affiche à la première ouverture de l'accueil dans chaque onglet ; sa fermeture
+est mémorisée pour la session de cet onglet.
+
 ## Charte graphique
 
 Palette tirée du logo : `navy` (bleu du texte), `sun` (orange du t-shirt), `earth` (brun des mains)

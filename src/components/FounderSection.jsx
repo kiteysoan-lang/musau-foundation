@@ -24,7 +24,7 @@ export default function FounderSection() {
         <div className="lg:col-span-2">
           <div className="mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl bg-white shadow-lg lg:max-w-none">
             {content.image_url ? (
-              <img src={content.image_url} alt={content.title} className="h-full w-full object-cover" />
+              <img src={content.image_url} alt={content.title} className="h-full w-full bg-white object-contain p-3" />
             ) : (
               <div className="flex h-full items-center justify-center p-8">
                 <img src="/logo.jpeg" alt="Logo Fondation Musau" className="w-full opacity-90" />

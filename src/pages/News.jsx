@@ -50,7 +50,7 @@ function PostDetail({ slug }) {
             <p className="text-sm text-slate-500">{formatDate(post.created_at)}</p>
             <h1 className="mt-2 text-4xl font-extrabold leading-tight text-navy-800 sm:text-5xl">{post.title}</h1>
             {post.image_url && (
-              <img src={post.image_url} alt={post.title} className="mt-8 w-full rounded-2xl object-cover" />
+              <img src={post.image_url} alt={post.title} className="mt-8 w-full rounded-2xl bg-navy-50 object-contain" />
             )}
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-slate-800">
               {post.content.split(/\n{2,}/).map((para, i) => (
@@ -111,7 +111,7 @@ function PostList() {
                   className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white hover:border-navy-300"
                 >
                   <div className="aspect-[16/10] bg-navy-50">
-                    {post.image_url && <img src={post.image_url} alt="" loading="lazy" className="h-full w-full object-cover" />}
+                    {post.image_url && <img src={post.image_url} alt="" loading="lazy" className="h-full w-full bg-white object-contain p-2" />}
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <p className="text-xs text-slate-500">{formatDate(post.created_at)}</p>

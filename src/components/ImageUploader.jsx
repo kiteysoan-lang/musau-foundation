@@ -26,7 +26,7 @@ export default function ImageUploader({ currentUrl, file, onFileChange, onRemove
       <span className="label">{label}</span>
       <div className="flex flex-wrap items-center gap-4">
         <div className="flex h-28 w-40 items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-300 bg-mist">
-          {shown ? <img src={shown} alt="Aperçu" className="h-full w-full object-cover" /> : <ImagePlus className="h-8 w-8 text-slate-400" aria-hidden="true" />}
+          {shown ? <img src={shown} alt="Aperçu" className="h-full w-full object-contain p-1" /> : <ImagePlus className="h-8 w-8 text-slate-400" aria-hidden="true" />}
         </div>
         <div className="flex flex-col gap-2">
           <input
