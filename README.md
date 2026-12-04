@@ -47,12 +47,18 @@ et définissez les variables `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY`.
 ## Contenus éditables
 
 Dans `/admin/contenus`, toutes les rubriques se modifient (textes et photos) :
-hero (texte + photo), Maman Nathalie Musau, trois engagements, titres et appel au don de l'accueil,
+Maman Nathalie Musau, trois engagements, titres et appel au don de l'accueil,
 page À propos, page Prix Thérèse Ndelela, page Don (Mobile Money, banque), coordonnées / réseaux
 sociaux / pied de page, en-têtes des pages Actions et Actualités. Les projets, articles et messages
 ont leurs propres écrans. Les administrateurs connectés voient aussi un bouton « Modifier cette
 section » sur le site public. Les champs de chaque rubrique sont déclarés dans
 `src/lib/defaultContent.js` : pour ajouter un champ, ajoutez-le simplement à la liste.
+
+La bannière d'accueil se gère séparément dans `/admin/banniere` : ajout, modification, suppression,
+activation, ordre, image, titre, badge/date et texte. Les diapositives utilisent la table existante
+`site_content` (clé `hero_slides`) et le bucket Storage `media` ; aucune migration SQL supplémentaire
+n'est nécessaire. Si aucune diapositive n'a encore été enregistrée, le contenu de l'ancienne bannière
+est repris comme première diapositive.
 
 ## Charte graphique
 

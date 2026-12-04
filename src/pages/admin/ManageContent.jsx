@@ -9,13 +9,15 @@ import { useSiteStore } from '../../context/SiteContentContext';
 import ImageUploader from '../../components/ImageUploader';
 import { ErrorBox, Spinner } from '../../components/Spinner';
 
+const CONTENT_SECTIONS = SECTIONS.filter((item) => item.key !== 'hero');
+
 export default function ManageContent() {
   const { user } = useAuth();
   const { rows, get, loading, error, reload, setRow } = useSiteStore();
   const [params, setParams] = useSearchParams();
   const requested = params.get('section');
-  const current = SECTIONS.some((s) => s.key === requested) ? requested : SECTIONS[0].key;
-  const section = SECTIONS.find((s) => s.key === current);
+  const current = CONTENT_SECTIONS.some((s) => s.key === requested) ? requested : CONTENT_SECTIONS[0].key;
+  const section = CONTENT_SECTIONS.find((s) => s.key === current);
 
   const [values, setValues] = useState({});
   const [file, setFile] = useState(null);
@@ -91,7 +93,7 @@ export default function ManageContent() {
       <p className="mt-1 text-sm text-slate-600">Choisissez une rubrique, modifiez ses textes et sa photo, puis enregistrez.</p>
 
       <div className="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Rubriques">
-        {SECTIONS.map((s) => (
+        {CONTENT_SECTIONS.map((s) => (
           <button
             key={s.key}
             role="tab"

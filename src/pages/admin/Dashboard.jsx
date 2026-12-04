@@ -152,7 +152,7 @@ export default function Dashboard() {
     return [
       { id: 'donate', label: 'Remplacer les coordonnées de don (Mobile Money, banque)', done: donate.mm1_number !== d.donate.mm1_number && donate.bank_account !== d.donate.bank_account, to: '/admin/contenus?section=donate' },
       { id: 'contact', label: 'Renseigner le téléphone et l\'email officiels', done: contact.phone !== d.contact.phone && contact.email !== d.contact.email, to: '/admin/contenus?section=contact' },
-      { id: 'hero', label: 'Ajouter la photo de la bannière', done: Boolean(get('hero').image_url), to: '/admin/contenus?section=hero' },
+      { id: 'hero', label: 'Configurer le carrousel de la bannière', done: Array.isArray(get('hero_slides').slides) && get('hero_slides').slides.some((slide) => slide.enabled), to: '/admin/banniere' },
       { id: 'founder', label: 'Ajouter la photo de Maman Nathalie', done: Boolean(get('founder').image_url), to: '/admin/contenus?section=founder' },
       { id: 'prize', label: 'Ajouter la photo de Thérèse Ndelela', done: Boolean(get('prize').image_url), to: '/admin/contenus?section=prize' },
       { id: 'tv', label: 'Renseigner la chaîne YouTube de Musau TV', done: Boolean((get('tv').channel_id || '').trim()), to: '/admin/contenus?section=tv' },
@@ -208,7 +208,7 @@ export default function Dashboard() {
           <p className="mt-1 max-w-2xl text-sm text-navy-100">Bienvenue dans l'espace d'administration de la Fondation Musau. Voici quelques raccourcis pour démarrer.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {[
-              { to: '/admin/contenus?section=hero', label: 'Modifier la bannière', icon: PenLine },
+              { to: '/admin/banniere', label: 'Gérer le carrousel', icon: PenLine },
               { to: '/admin/actualites?new=1', label: 'Rédiger un article', icon: Newspaper },
               { to: '/admin/projets?new=1', label: 'Ajouter un projet', icon: FolderKanban },
               { to: '/admin/evenements?new=1', label: 'Programmer un événement', icon: CalendarDays },

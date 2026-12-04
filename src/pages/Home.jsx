@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, CheckCircle2, FolderKanban, HeartHandshake, Newspaper, Sprout, Users } from 'lucide-react';
+import { ArrowRight, Award, CheckCircle2, FolderKanban, Newspaper, Sprout, Users } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { errorMessage, formatDate } from '../lib/utils';
 import { useSiteContent } from '../hooks/useSiteContent';
@@ -9,12 +9,14 @@ import EventCard from '../components/EventCard';
 import FounderSection from '../components/FounderSection';
 import EditShortcut from '../components/EditShortcut';
 import Watermark from '../components/Watermark';
+import HeroSlider from '../components/HeroSlider';
 import { ErrorBox, Spinner } from '../components/Spinner';
 
 const pillarIcons = [Users, Award, Sprout];
 
 export default function Home() {
   const { content: hero, loading: siteLoading } = useSiteContent('hero');
+  const { content: heroSlides } = useSiteContent('hero_slides');
   const { content: pillars } = useSiteContent('pillars');
   const { content: extra } = useSiteContent('home_extra');
 
@@ -89,40 +91,15 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero (texte et photo éditables) */}
-      <section className="relative overflow-hidden bg-navy-800 text-white">
-        <Watermark tone="light" />
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sun-500/20" aria-hidden="true" />
-        <div className="absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-navy-600/40" aria-hidden="true" />
-        <div className="container-page relative grid gap-10 py-16 sm:py-24 lg:grid-cols-5 lg:items-center">
-          <div className="lg:col-span-3">
-            <EditShortcut section="hero" className="mb-5" />
-            <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-6xl">{hero.title}</h1>
-            {hero.content && <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-100">{hero.content}</p>}
-            <div className="mt-8 flex flex-wrap gap-3">
-              {hero.primary_label && (
-                <Link to="/don" className="btn-accent">
-                  <HeartHandshake className="h-5 w-5" aria-hidden="true" /> {hero.primary_label}
-                </Link>
-              )}
-              {hero.secondary_label && (
-                <Link to="/actions" className="btn border border-white/40 text-white hover:bg-white/10">
-                  {hero.secondary_label}
-                </Link>
-              )}
-            </div>
-          </div>
-          <div className="lg:col-span-2">
-            {hero.image_url ? (
-              <img src={hero.image_url} alt={hero.title} className="mx-auto aspect-[4/5] w-full max-w-sm rounded-2xl object-cover lg:max-w-none" />
-            ) : (
-              <div className="rounded-2xl bg-white p-5 text-center">
-                <img src="/logo.jpeg" alt="Logo Fondation Musau - Handicap's Helping Hands" className="mx-auto w-full max-w-xs" />
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
+      <HeroSlider
+        slides={Array.isArray(heroSlides.slides) ? heroSlides.slides : [{
+          id: 'legacy-hero',
+          title: hero.title,
+          content: hero.content,
+          image_url: hero.image_url,
+          enabled: true,
+        }]}
+      />
 
       {/* Maman Nathalie Musau : photo à gauche, histoire à droite */}
       <FounderSection />

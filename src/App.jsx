@@ -24,6 +24,7 @@ const ManageProjects = lazy(() => import('./pages/admin/ManageProjects'));
 const ManageNews = lazy(() => import('./pages/admin/ManageNews'));
 const ManageMessages = lazy(() => import('./pages/admin/ManageMessages'));
 const ManageContent = lazy(() => import('./pages/admin/ManageContent'));
+const ManageHeroSlides = lazy(() => import('./pages/admin/ManageHeroSlides'));
 const ManageGallery = lazy(() => import('./pages/admin/ManageGallery'));
 const ManageEvents = lazy(() => import('./pages/admin/ManageEvents'));
 const ManageVideos = lazy(() => import('./pages/admin/ManageVideos'));
@@ -76,6 +77,7 @@ export default function App() {
           >
             <Route index element={<Dashboard />} />
             <Route path="contenus" element={<ManageContent />} />
+            <Route path="banniere" element={<ManageHeroSlides />} />
             <Route path="evenements" element={<ManageEvents />} />
             <Route path="galerie" element={<ManageGallery />} />
             <Route path="videos" element={<ManageVideos />} />
