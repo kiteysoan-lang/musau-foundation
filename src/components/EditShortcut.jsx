@@ -8,7 +8,7 @@ export default function EditShortcut({ section, className = '' }) {
   if (!isAdmin) return null;
   return (
     <Link
-      to={section === 'hero_slides' ? '/admin/banniere' : `/admin/contenus?section=${section}`}
+      to={section === 'hero_slides' ? '/admin/banniere' : section === 'home_axes' ? '/admin/axes' : `/admin/contenus?section=${section}`}
       className={`inline-flex items-center gap-1.5 rounded-full bg-sun-500 px-3 py-1.5 text-xs font-semibold text-navy-900 hover:bg-sun-400 ${className}`}
     >
       <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Modifier cette section

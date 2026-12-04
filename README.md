@@ -60,6 +60,10 @@ activation, ordre, image, titre, badge/date et texte. Les diapositives utilisent
 n'est nécessaire. Si aucune diapositive n'a encore été enregistrée, le contenu de l'ancienne bannière
 est repris comme première diapositive.
 
+Les axes affichés sur la page d'accueil se gèrent dans `/admin/axes` : l'administrateur peut ajouter,
+modifier, supprimer et réordonner les axes. Les trois engagements existants sont repris automatiquement
+comme contenu initial ; les axes sont enregistrés dans `site_content` (clé `home_axes`), sans migration.
+
 Les photos de contenu sont affichées en entier dans leurs cadres, sans recadrage. Sur l'accueil,
 la rubrique « Nos dernières actions » présente les trois projets réalisés les plus récents pour lesquels
 une photo a été renseignée. Le bouton « Installer l'application » est proposé dans la barre de navigation

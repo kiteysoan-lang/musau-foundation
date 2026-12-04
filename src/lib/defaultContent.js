@@ -228,3 +228,14 @@ export function resolveSection(key, row) {
   merged.image_url = row.image_url ?? null;
   return merged;
 }
+
+export function getLegacyHomeAxes(pillars) {
+  return Array.from({ length: 8 }, (_, index) => {
+    const number = index + 1;
+    return {
+      id: `legacy-axis-${number}`,
+      title: pillars[`p${number}_title`] || '',
+      text: pillars[`p${number}_text`] || '',
+    };
+  }).filter((axis) => axis.title || axis.text);
+}

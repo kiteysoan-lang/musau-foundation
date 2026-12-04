@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, CheckCircle2, FolderKanban, Newspaper, Sprout, Users } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, CheckCircle2, FolderKanban, HeartHandshake, Newspaper, ShieldCheck, Sprout, Users } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { errorMessage, formatDate } from '../lib/utils';
 import { useSiteContent } from '../hooks/useSiteContent';
+import { getLegacyHomeAxes } from '../lib/defaultContent';
 import ProjectCard from '../components/ProjectCard';
 import EventCard from '../components/EventCard';
 import FounderSection from '../components/FounderSection';
@@ -13,12 +14,13 @@ import HeroSlider from '../components/HeroSlider';
 import PresidentialMessageModal from '../components/PresidentialMessageModal';
 import { ErrorBox, Spinner } from '../components/Spinner';
 
-const pillarIcons = [Users, Award, Sprout];
+const axisIcons = [Users, Award, Sprout, HeartHandshake, ShieldCheck, BookOpen];
 
 export default function Home() {
   const { content: hero, loading: siteLoading } = useSiteContent('hero');
   const { content: heroSlides } = useSiteContent('hero_slides');
   const { content: pillars } = useSiteContent('pillars');
+  const { content: homeAxes } = useSiteContent('home_axes');
   const { content: extra } = useSiteContent('home_extra');
 
   const [projects, setProjects] = useState([]);
@@ -89,6 +91,10 @@ export default function Home() {
     { v: stats.done, l: 'Projets réalisés', Icon: CheckCircle2 },
     { v: stats.posts, l: 'Articles publiés', Icon: Newspaper },
   ];
+  const axes = Array.isArray(homeAxes.axes)
+    ? homeAxes.axes
+    : getLegacyHomeAxes(pillars);
+  const axesTitle = homeAxes.title || pillars.title;
 
   return (
     <>
@@ -120,23 +126,26 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trois engagements */}
+      {/* Axes d’intervention */}
       <section className="relative overflow-hidden bg-navy-50 py-16">
         <Watermark tone="dark" dots={false} />
         <div className="container-page relative">
-          <EditShortcut section="pillars" className="mb-4" />
-          <h2 className="max-w-2xl text-3xl font-extrabold text-navy-800 sm:text-4xl">{pillars.title}</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {[1, 2, 3].map((n) => {
-              const Icon = pillarIcons[n - 1];
+          <EditShortcut section="home_axes" className="mb-4" />
+          <h2 className="max-w-2xl text-3xl font-extrabold text-navy-800 sm:text-4xl">{axesTitle}</h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {axes.map((axis, index) => {
+              const Icon = axisIcons[index % axisIcons.length];
               return (
-                <div key={n} className="rounded-2xl bg-white p-6 shadow-sm">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-sun-100 text-sun-600">
+                <article key={axis.id || `${axis.title}-${index}`} className="group relative overflow-hidden rounded-2xl border border-navy-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-navy-200 hover:shadow-lg">
+                  <span className="absolute -right-3 -top-7 font-display text-8xl font-extrabold leading-none text-navy-50 transition-colors group-hover:text-sun-100" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-sun-100 text-sun-600">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-4 text-xl font-bold text-navy-800">{pillars[`p${n}_title`]}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">{pillars[`p${n}_text`]}</p>
-                </div>
+                  <h3 className="relative mt-5 text-lg font-bold text-navy-800">{axis.title}</h3>
+                  <p className="relative mt-2 text-sm leading-relaxed text-slate-700">{axis.text}</p>
+                </article>
               );
             })}
           </div>

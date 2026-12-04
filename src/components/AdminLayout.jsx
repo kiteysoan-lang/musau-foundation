@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   CalendarDays, ChevronDown, ChevronsLeft, ChevronsRight, FileText, FolderKanban, Home, Images, LayoutDashboard,
-  LogOut, Mail, Menu, Newspaper, PanelsTopLeft, Plus, Tv, X,
+  LogOut, Mail, Menu, Newspaper, PanelsTopLeft, Plus, Target, Tv, X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabaseClient';
@@ -20,6 +20,7 @@ const NAV = [
     ],
   },
   { group: 'Site', items: [
+    { to: '/admin/axes', label: 'Axes de la Fondation', icon: Target },
     { to: '/admin/banniere', label: 'Carrousel bannière', icon: PanelsTopLeft },
     { to: '/admin/contenus', label: 'Contenus du site', icon: FileText },
   ] },

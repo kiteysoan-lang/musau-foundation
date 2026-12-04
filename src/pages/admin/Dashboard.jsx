@@ -153,6 +153,7 @@ export default function Dashboard() {
       { id: 'donate', label: 'Remplacer les coordonnées de don (Mobile Money, banque)', done: donate.mm1_number !== d.donate.mm1_number && donate.bank_account !== d.donate.bank_account, to: '/admin/contenus?section=donate' },
       { id: 'contact', label: 'Renseigner le téléphone et l\'email officiels', done: contact.phone !== d.contact.phone && contact.email !== d.contact.email, to: '/admin/contenus?section=contact' },
       { id: 'hero', label: 'Configurer le carrousel de la bannière', done: Array.isArray(get('hero_slides').slides) && get('hero_slides').slides.some((slide) => slide.enabled), to: '/admin/banniere' },
+      { id: 'axes', label: 'Ajouter les axes de la Fondation', done: Array.isArray(get('home_axes').axes) && get('home_axes').axes.length >= 8, to: '/admin/axes' },
       { id: 'founder', label: 'Ajouter la photo de Maman Nathalie', done: Boolean(get('founder').image_url), to: '/admin/contenus?section=founder' },
       { id: 'prize', label: 'Ajouter la photo de Thérèse Ndelela', done: Boolean(get('prize').image_url), to: '/admin/contenus?section=prize' },
       { id: 'tv', label: 'Renseigner la chaîne YouTube de Musau TV', done: Boolean((get('tv').channel_id || '').trim()), to: '/admin/contenus?section=tv' },
@@ -209,6 +210,7 @@ export default function Dashboard() {
           <div className="mt-4 flex flex-wrap gap-2">
             {[
               { to: '/admin/banniere', label: 'Gérer le carrousel', icon: PenLine },
+              { to: '/admin/axes', label: 'Gérer les axes', icon: FolderKanban },
               { to: '/admin/actualites?new=1', label: 'Rédiger un article', icon: Newspaper },
               { to: '/admin/projets?new=1', label: 'Ajouter un projet', icon: FolderKanban },
               { to: '/admin/evenements?new=1', label: 'Programmer un événement', icon: CalendarDays },
