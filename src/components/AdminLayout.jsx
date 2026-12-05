@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Award, CalendarDays, ChevronDown, ChevronsLeft, ChevronsRight, FileText, FolderKanban, HeartHandshake, Home, Images,
+  Award, CalendarDays, ChevronDown, ChevronsLeft, ChevronsRight, FileText, FolderKanban, HeartHandshake, Home, Images, MessageCircle,
   LayoutDashboard, LogOut, Mail, Menu, Newspaper, PanelsTopLeft, Plus, ShieldCheck, Target, Tv, Users, X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -13,6 +13,7 @@ const NAV = [
     group: 'Pages',
     items: [
       { to: '/admin/contenus?section=home_extra', sectionKey: 'home_extra', label: "Accueil : textes et appels à l'action", icon: Home },
+      { to: '/admin/contenus?section=write_to_maman', sectionKey: 'write_to_maman', label: 'Bouton « Écrire à Maman »', icon: MessageCircle },
       { to: '/admin/banniere', label: "Accueil : bannière", icon: PanelsTopLeft },
       { to: '/admin/axes', label: "Accueil : axes d’intervention", icon: Target },
       { to: '/admin/contenus?section=about', sectionKey: 'about', label: 'À propos', icon: Users },

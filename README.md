@@ -15,7 +15,7 @@ npm run dev
 1. Créez un projet sur https://supabase.com
 2. Ouvrez **SQL Editor** et exécutez tout le fichier `supabase/schema.sql`
    (tables, triggers, RLS, bucket Storage `media`, contenus éditables).
-   Si la base existait déjà, exécutez dans l'ordre `supabase/002_site_content.sql` puis `supabase/003_site_content_data.sql` puis `supabase/004_events_videos.sql` puis `supabase/005_gallery.sql`.
+   Si la base existait déjà, exécutez dans l'ordre `supabase/002_site_content.sql`, `supabase/003_site_content_data.sql`, `supabase/004_events_videos.sql`, `supabase/005_gallery.sql` et `supabase/006_maman_assistant.sql`.
 3. **Authentication > Users > Add user** : créez le compte administrateur.
 4. Promouvez-le :
    ```sql
@@ -76,9 +76,33 @@ est mémorisée pour la session de cet onglet.
 
 Le Prix Thérèse Ndelela est aussi mis en avant sur l'accueil, avec son visuel et un lien vers sa page.
 Dans l'administration, les réglages des pages publiques sont regroupés sous « Pages » dans le menu latéral.
-Le bouton flottant « Écrire à Maman » ouvre WhatsApp avec le téléphone configuré dans Contact, ou renvoie vers
-le formulaire de contact si aucun numéro utilisable n'est renseigné. Les métadonnées Open Graph et Twitter de
-la page d'accueil permettent aux réseaux sociaux de générer un aperçu du portail lors du partage.
+Le bouton « Écrire à Maman » propose un assistant IA ou un formulaire de message. Son libellé, les textes des
+deux choix, le message d’accueil et les consignes complémentaires de l’assistant se modifient dans
+`/admin/contenus?section=write_to_maman`.
+Les messages sont enregistrés dans l’administration et envoyés à `presidente@musau-foundation.org`.
+Les métadonnées Open Graph et Twitter de la page d'accueil permettent aux réseaux sociaux de générer un aperçu du portail lors du partage.
+
+### Déployer l’assistant et l’envoi de messages
+
+L’assistant utilise DeepSeek et les emails sont envoyés avec Resend. Pour un projet existant, exécutez
+`supabase/006_maman_assistant.sql` dans le SQL Editor. Ensuite, créez une clé API DeepSeek, vérifiez le domaine
+d’envoi dans Resend et configurez les secrets côté Supabase (ne jamais mettre ces clés dans le frontend) :
+
+```bash
+supabase login
+supabase link --project-ref VOTRE_REF
+supabase secrets set DEEPSEEK_API_KEY=VOTRE_CLE_DEEPSEEK
+supabase secrets set RESEND_API_KEY=VOTRE_CLE_RESEND
+supabase secrets set MUSAU_EMAIL_FROM="Fondation Musau <contact@musau-foundation.org>"
+supabase secrets set RATE_LIMIT_SECRET=UNE_CLE_ALEATOIRE_LONGUE
+supabase functions deploy ecrire-a-maman --no-verify-jwt
+```
+
+`MUSAU_EMAIL_FROM` doit être une adresse autorisée par le domaine vérifié dans Resend. `SUPABASE_URL`,
+`SUPABASE_ANON_KEY` et `SUPABASE_SERVICE_ROLE_KEY` sont fournis à la fonction par Supabase. L’endpoint public
+applique une limite de requêtes par adresse réseau hachée; gardez les clés API uniquement dans les secrets
+Supabase. L’assistant s’appuie sur les rubriques publiques enregistrées dans le site et ne conserve pas
+l’historique de la conversation dans la base.
 
 ## Charte graphique
 

@@ -37,6 +37,25 @@ export default function Privacy() {
           </section>
 
           <section>
+            <h2 className="text-2xl font-bold text-navy-800">Assistant et messages à Maman</h2>
+            <p className="mt-3 leading-relaxed">
+              Si vous choisissez l’assistant dans « Écrire à Maman », le texte de vos questions et les réponses
+              précédentes de la conversation sont transmis à DeepSeek afin de générer une réponse fondée sur les
+              informations publiques du site. L’historique de cette conversation n’est pas enregistré dans la base
+              de la Fondation. Évitez d’y saisir des informations sensibles ou confidentielles. Le traitement par
+              DeepSeek est soumis à la politique de confidentialité de ce fournisseur. Une empreinte hachée de
+              l’adresse réseau est utilisée pour limiter les appels abusifs; les compteurs expirés sont nettoyés
+              lors des requêtes ultérieures.
+            </p>
+            <p className="mt-3 leading-relaxed">
+              Si vous choisissez de laisser un message, votre nom, votre adresse email et le contenu du message sont
+              enregistrés dans l’administration de la Fondation et transmis par Resend à
+              {' '}presidente@musau-foundation.org. Les données sont utilisées pour répondre à votre demande et en
+              assurer le suivi. L’envoi et l’acheminement du message impliquent ces prestataires techniques.
+            </p>
+          </section>
+
+          <section>
             <h2 className="text-2xl font-bold text-navy-800">Hébergement et partage</h2>
             <p className="mt-3 leading-relaxed">
               Les messages et les contenus du site sont hébergés au moyen des services Supabase utilisés par la
@@ -51,7 +70,8 @@ export default function Privacy() {
               Le site utilise le stockage technique du navigateur pour maintenir les sessions de l’espace
               d’administration et un service worker pour fournir les fonctions de l’application installable et mettre
               en cache certaines ressources publiques. Les polices peuvent être chargées depuis Google Fonts. Les
-              miniatures et vidéos Musau TV sont fournies par YouTube lorsqu’elles sont consultées.
+              miniatures et vidéos Musau TV sont fournies par YouTube lorsqu’elles sont consultées. L’assistant
+              conversationnel utilise DeepSeek et l’envoi des messages à Maman utilise Resend.
             </p>
             <p className="mt-3 leading-relaxed">
               Aucun outil publicitaire ni outil de mesure d’audience n’est configuré dans le site. Les services tiers
