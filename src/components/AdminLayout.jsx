@@ -1,14 +1,29 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
-  CalendarDays, ChevronDown, ChevronsLeft, ChevronsRight, FileText, FolderKanban, Home, Images, LayoutDashboard,
-  LogOut, Mail, Menu, Newspaper, PanelsTopLeft, Plus, Target, Tv, X,
+  Award, CalendarDays, ChevronDown, ChevronsLeft, ChevronsRight, FileText, FolderKanban, HeartHandshake, Home, Images,
+  LayoutDashboard, LogOut, Mail, Menu, Newspaper, PanelsTopLeft, Plus, ShieldCheck, Target, Tv, Users, X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabaseClient';
 
 const NAV = [
   { group: null, items: [{ to: '/admin', label: 'Tableau de bord', icon: LayoutDashboard, end: true }] },
+  {
+    group: 'Pages',
+    items: [
+      { to: '/admin/contenus?section=home_extra', sectionKey: 'home_extra', label: "Accueil : textes et appels à l'action", icon: Home },
+      { to: '/admin/banniere', label: "Accueil : bannière", icon: PanelsTopLeft },
+      { to: '/admin/axes', label: "Accueil : axes d’intervention", icon: Target },
+      { to: '/admin/contenus?section=about', sectionKey: 'about', label: 'À propos', icon: Users },
+      { to: '/admin/contenus?section=prize', sectionKey: 'prize', label: 'Prix Thérèse Ndelela', icon: Award },
+      { to: '/admin/contenus?section=headers', sectionKey: 'headers', label: 'Actions, actualités et événements', icon: FileText },
+      { to: '/admin/contenus?section=donate', sectionKey: 'donate', label: 'Faire un don', icon: HeartHandshake },
+      { to: '/admin/contenus?section=contact', sectionKey: 'contact', label: 'Contact et pied de page', icon: Mail },
+      { to: '/admin/contenus?section=tv', sectionKey: 'tv', label: 'Musau TV', icon: Tv },
+      { to: '/confidentialite', label: 'Politique de confidentialité', icon: ShieldCheck, target: '_blank' },
+    ],
+  },
   {
     group: 'Contenu',
     items: [
@@ -19,11 +34,6 @@ const NAV = [
       { to: '/admin/videos', label: 'Musau TV', icon: Tv },
     ],
   },
-  { group: 'Site', items: [
-    { to: '/admin/axes', label: 'Axes de la Fondation', icon: Target },
-    { to: '/admin/banniere', label: 'Carrousel bannière', icon: PanelsTopLeft },
-    { to: '/admin/contenus', label: 'Contenus du site', icon: FileText },
-  ] },
   { group: 'Communication', items: [{ to: '/admin/messages', label: 'Messages', icon: Mail, badge: true }] },
 ];
 
@@ -77,6 +87,8 @@ function Dropdown({ trigger, children, align = 'left' }) {
 }
 
 function SidebarNav({ collapsed, unread, onNavigate }) {
+  const location = useLocation();
+
   return (
     <nav aria-label="Navigation administration" className="py-2">
       {NAV.map((section, i) => (
@@ -85,20 +97,26 @@ function SidebarNav({ collapsed, unread, onNavigate }) {
             <p className="px-4 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wide text-navy-300">{section.group}</p>
           )}
           {section.group && collapsed && <div className="mx-3 my-2 border-t border-navy-800" />}
-          {section.items.map(({ to, label, icon: Icon, end, badge }) => (
+          {section.items.map(({ to, label, icon: Icon, end, badge, sectionKey, target }) => (
             <NavLink
               key={to}
               to={to}
               end={end}
+              target={target}
               onClick={onNavigate}
               title={collapsed ? label : undefined}
-              className={({ isActive }) =>
-                `relative flex items-center gap-3 border-l-4 py-2.5 text-sm transition-colors ${collapsed ? 'justify-center px-0' : 'px-4'} ${
-                  isActive
-                    ? 'border-sun-500 bg-navy-600 font-semibold text-white'
-                    : 'border-transparent text-slate-300 hover:bg-navy-800 hover:text-sun-400'
-                }`
-              }
+              className={({ isActive }) => {
+                const active = sectionKey
+                  ? location.pathname === '/admin/contenus' && new URLSearchParams(location.search).get('section') === sectionKey
+                  : isActive;
+                return (
+                  `relative flex items-center gap-3 border-l-4 py-2.5 text-sm transition-colors ${collapsed ? 'justify-center px-0' : 'px-4'} ${
+                    active
+                      ? 'border-sun-500 bg-navy-600 font-semibold text-white'
+                      : 'border-transparent text-slate-300 hover:bg-navy-800 hover:text-sun-400'
+                  }`
+                );
+              }}
             >
               <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
               {!collapsed && <span className="flex-1">{label}</span>}

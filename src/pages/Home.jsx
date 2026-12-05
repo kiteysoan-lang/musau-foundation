@@ -21,6 +21,7 @@ export default function Home() {
   const { content: heroSlides } = useSiteContent('hero_slides');
   const { content: pillars } = useSiteContent('pillars');
   const { content: homeAxes } = useSiteContent('home_axes');
+  const { content: prize } = useSiteContent('prize');
   const { content: extra } = useSiteContent('home_extra');
 
   const [projects, setProjects] = useState([]);
@@ -149,6 +150,42 @@ export default function Home() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* Prix Thérèse Ndelela */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-[#245d78] py-16 text-white sm:py-20">
+        <div className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full border border-white/10" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-36 left-1/4 h-80 w-80 rounded-full bg-sun-500/10 blur-2xl" aria-hidden="true" />
+        <div className="container-page relative grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="order-2 lg:order-1">
+            <EditShortcut section="prize" className="mb-5" />
+            <p className="text-sm font-bold uppercase tracking-[.18em] text-sun-300">Hommage et engagement</p>
+            <h2 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">{prize.title}</h2>
+            {prize.subtitle && <p className="mt-3 text-lg font-semibold text-cyan-100">{prize.subtitle}</p>}
+            <p className="mt-5 max-w-2xl leading-relaxed text-blue-50">
+              {(prize.quote || (prize.content || '').split(/\n{2,}/)[0] || 'Un hommage aux mamans qui accompagnent avec courage les enfants en situation de handicap.').trim()}
+            </p>
+            <Link to="/prix-therese-ndelela" className="btn-accent mt-7">
+              Découvrir le Prix <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <Link
+            to="/prix-therese-ndelela"
+            className="group relative order-1 mx-auto block aspect-[4/3] w-full max-w-xl overflow-hidden rounded-3xl border border-white/20 bg-white/10 p-4 shadow-2xl shadow-black/20 backdrop-blur-sm transition hover:border-sun-300/70 lg:order-2 lg:aspect-[5/4]"
+            aria-label={`Découvrir ${prize.title}`}
+          >
+            <div className="flex h-full items-center justify-center overflow-hidden rounded-2xl bg-white/10">
+              {prize.image_url ? (
+                <img src={prize.image_url} alt={prize.title} loading="lazy" className="h-full w-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03]" />
+              ) : (
+                <img src="/logo.jpeg" alt="Fondation Musau" loading="lazy" className="max-h-full max-w-full object-contain p-8" />
+              )}
+            </div>
+            <span className="absolute bottom-7 left-7 rounded-full bg-sun-400 px-4 py-2 text-sm font-bold text-navy-950 shadow-lg">
+              Un prix pour honorer les mamans
+            </span>
+          </Link>
         </div>
       </section>
 

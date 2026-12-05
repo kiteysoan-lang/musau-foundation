@@ -74,6 +74,12 @@ utilisés et les moyens de nous contacter pour une demande relative aux données
 Un message de la Présidente s'affiche à la première ouverture de l'accueil dans chaque onglet ; sa fermeture
 est mémorisée pour la session de cet onglet.
 
+Le Prix Thérèse Ndelela est aussi mis en avant sur l'accueil, avec son visuel et un lien vers sa page.
+Dans l'administration, les réglages des pages publiques sont regroupés sous « Pages » dans le menu latéral.
+Le bouton flottant « Écrire à Maman » ouvre WhatsApp avec le téléphone configuré dans Contact, ou renvoie vers
+le formulaire de contact si aucun numéro utilisable n'est renseigné. Les métadonnées Open Graph et Twitter de
+la page d'accueil permettent aux réseaux sociaux de générer un aperçu du portail lors du partage.
+
 ## Charte graphique
 
 Palette tirée du logo : `navy` (bleu du texte), `sun` (orange du t-shirt), `earth` (brun des mains)

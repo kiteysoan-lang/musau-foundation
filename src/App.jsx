@@ -18,6 +18,7 @@ import Events from './pages/Events';
 import MusauTv from './pages/MusauTv';
 import NotFound from './pages/NotFound';
 import Privacy from './pages/Privacy';
+import WriteToMamanButton from './components/WriteToMamanButton';
 
 const Login = lazy(() => import('./pages/admin/Login'));
 const Dashboard = lazy(() => import('./pages/admin/Dashboard'));
@@ -41,6 +42,7 @@ function PublicLayout() {
       <main id="contenu" className="flex-1">
         <Outlet />
       </main>
+      <WriteToMamanButton />
       <Footer />
     </div>
   );
