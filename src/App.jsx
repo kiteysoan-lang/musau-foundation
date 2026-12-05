@@ -9,6 +9,7 @@ import { FullScreenSpinner } from './components/Spinner';
 
 import Home from './pages/Home';
 import About from './pages/About';
+import Team from './pages/Team';
 import Projects from './pages/Projects';
 import News from './pages/News';
 import Contact from './pages/Contact';
@@ -28,6 +29,7 @@ const ManageMessages = lazy(() => import('./pages/admin/ManageMessages'));
 const ManageContent = lazy(() => import('./pages/admin/ManageContent'));
 const ManageHeroSlides = lazy(() => import('./pages/admin/ManageHeroSlides'));
 const ManageAxes = lazy(() => import('./pages/admin/ManageAxes'));
+const ManageTeam = lazy(() => import('./pages/admin/ManageTeam'));
 const ManageGallery = lazy(() => import('./pages/admin/ManageGallery'));
 const ManageEvents = lazy(() => import('./pages/admin/ManageEvents'));
 const ManageVideos = lazy(() => import('./pages/admin/ManageVideos'));
@@ -58,6 +60,7 @@ export default function App() {
           <Route element={<PublicLayout />}>
             <Route path="/" element={<Home />} />
             <Route path="/a-propos" element={<About />} />
+            <Route path="/equipe" element={<Team />} />
             <Route path="/actions" element={<Projects />} />
             <Route path="/prix-therese-ndelela" element={<Prize />} />
             <Route path="/evenements" element={<Events />} />
@@ -84,6 +87,7 @@ export default function App() {
             <Route path="contenus" element={<ManageContent />} />
             <Route path="banniere" element={<ManageHeroSlides />} />
             <Route path="axes" element={<ManageAxes />} />
+            <Route path="equipe" element={<ManageTeam />} />
             <Route path="evenements" element={<ManageEvents />} />
             <Route path="galerie" element={<ManageGallery />} />
             <Route path="videos" element={<ManageVideos />} />

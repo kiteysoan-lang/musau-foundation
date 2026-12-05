@@ -29,6 +29,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link className="hover:text-sun-400" to="/">Accueil</Link></li>
             <li><Link className="hover:text-sun-400" to="/a-propos">À propos</Link></li>
+            <li><Link className="hover:text-sun-400" to="/equipe">Équipe</Link></li>
             <li><Link className="hover:text-sun-400" to="/actions">Nos actions</Link></li>
             <li><Link className="hover:text-sun-400" to="/prix-therese-ndelela">Prix Thérèse Ndelela</Link></li>
             <li><Link className="hover:text-sun-400" to="/actualites">Actualités</Link></li>

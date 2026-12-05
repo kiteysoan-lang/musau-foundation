@@ -122,6 +122,17 @@ export const SECTIONS = [
     ],
   },
   {
+    key: 'team',
+    label: 'Page « Équipe »',
+    where: 'Page de présentation de l’équipe',
+    path: '/equipe',
+    fields: [
+      text('title', 'Titre de la page', 'Notre équipe', { max: 160 }),
+      text('subtitle', 'Sous-titre', 'Découvrez les personnes engagées au service de la Fondation Musau.', { max: 300 }),
+      area('content', 'Texte d’introduction', 'Une équipe engagée pour accompagner les personnes en situation de handicap et leurs familles.', 3, { max: 1000 }),
+    ],
+  },
+  {
     key: 'prize',
     label: 'Page « Prix Thérèse Ndelela »',
     where: 'Page dédiée au Prix Thérèse Ndelela',

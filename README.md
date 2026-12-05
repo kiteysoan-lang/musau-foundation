@@ -76,6 +76,9 @@ est mémorisée pour la session de cet onglet.
 
 Le Prix Thérèse Ndelela est aussi mis en avant sur l'accueil, avec son visuel et un lien vers sa page.
 Dans l'administration, les réglages des pages publiques sont regroupés sous « Pages » dans le menu latéral.
+La page « Équipe » est accessible sous le menu « À propos » et se gère dans `/admin/equipe` : titre,
+introduction, profils des membres, photos, fonctions, liens sociaux et ordre d’affichage. Les profils sont
+enregistrés dans `site_content` (clé `team`) et les photos dans le bucket `media`, sans migration supplémentaire.
 Le bouton « Écrire à Maman » propose un assistant IA ou un formulaire de message. Son libellé, les textes des
 deux choix, le message d’accueil et les consignes complémentaires de l’assistant se modifient dans
 `/admin/contenus?section=write_to_maman`.

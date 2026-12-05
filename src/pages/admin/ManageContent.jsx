@@ -9,7 +9,7 @@ import { useSiteStore } from '../../context/SiteContentContext';
 import ImageUploader from '../../components/ImageUploader';
 import { ErrorBox, Spinner } from '../../components/Spinner';
 
-const CONTENT_SECTIONS = SECTIONS.filter((item) => !['hero', 'pillars'].includes(item.key));
+const CONTENT_SECTIONS = SECTIONS.filter((item) => !['hero', 'pillars', 'team'].includes(item.key));
 
 export default function ManageContent() {
   const { user } = useAuth();
