@@ -23,6 +23,7 @@ export default function ManageProjects() {
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(emptyForm);
   const [file, setFile] = useState(null);
+  const [selectedImageUrl, setSelectedImageUrl] = useState(null);
   const [imageRemoved, setImageRemoved] = useState(false);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState('');
@@ -61,6 +62,7 @@ export default function ManageProjects() {
     setEditing(null);
     setForm(emptyForm);
     setFile(null);
+    setSelectedImageUrl(null);
     setImageRemoved(false);
     setFormError('');
     setModalOpen(true);
@@ -70,6 +72,7 @@ export default function ManageProjects() {
     setEditing(p);
     setForm({ title: p.title, description: p.description, location: p.location || '', status: p.status });
     setFile(null);
+    setSelectedImageUrl(null);
     setImageRemoved(false);
     setFormError('');
     setModalOpen(true);
@@ -93,6 +96,7 @@ export default function ManageProjects() {
       const oldUrl = editing?.image_url || null;
 
       if (file) image_url = await uploadImage(file, 'projects');
+      else if (selectedImageUrl) image_url = selectedImageUrl;
       else if (imageRemoved) image_url = null;
 
       const payload = {
@@ -226,7 +230,7 @@ export default function ManageProjects() {
             <label htmlFor="description" className="label">Description</label>
             <textarea id="description" name="description" rows={6} className="input" value={form.description} onChange={onChange} required />
           </div>
-          <ImageUploader currentUrl={editing?.image_url} file={file} onFileChange={setFile} removed={imageRemoved} onRemove={() => setImageRemoved(true)} />
+          <ImageUploader currentUrl={editing?.image_url} selectedUrl={selectedImageUrl} file={file} onFileChange={setFile} onUrlChange={setSelectedImageUrl} onKeep={() => setImageRemoved(false)} removed={imageRemoved} onRemove={() => setImageRemoved(true)} />
           {formError && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800" role="alert">{formError}</p>}
           <div className="flex justify-end gap-3 border-t border-slate-100 pt-4">
             <button type="button" className="btn-outline" onClick={closeModal} disabled={saving}>Annuler</button>

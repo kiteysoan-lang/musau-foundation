@@ -14,6 +14,7 @@ const createSlide = () => ({
   badge: '',
   content: '',
   image_url: null,
+  _url: null,
   enabled: true,
 });
 
@@ -36,7 +37,7 @@ export default function ManageHeroSlides() {
       if (data) {
         const loadedSlides = Array.isArray(data.data?.slides) ? data.data.slides : [];
         savedUrls.current = new Set(loadedSlides.map((slide) => slide.image_url).filter(Boolean));
-        setSlides(loadedSlides.map((slide) => ({ ...slide, _file: null, _removed: false })));
+        setSlides(loadedSlides.map((slide) => ({ ...slide, _file: null, _url: null, _removed: false })));
       } else {
         const legacyHero = get('hero');
         savedUrls.current = new Set([legacyHero.image_url].filter(Boolean));
@@ -93,7 +94,7 @@ export default function ManageHeroSlides() {
         if (slide._file) {
           imageUrl = await uploadImage(slide._file, 'hero-slides');
           uploadedUrls.push(imageUrl);
-        }
+        } else if (slide._url) imageUrl = slide._url;
         savedSlides.push({
           id: slide.id,
           title: slide.title.trim(),
@@ -117,7 +118,7 @@ export default function ManageHeroSlides() {
       const removedUrls = [...savedUrls.current].filter((url) => !retainedUrls.has(url));
       savedUrls.current = retainedUrls;
       await Promise.all(removedUrls.map((url) => deleteImageByUrl(url)));
-      setSlides(savedSlides.map((slide) => ({ ...slide, _file: null, _removed: false })));
+      setSlides(savedSlides.map((slide) => ({ ...slide, _file: null, _url: null, _removed: false })));
       setNotice('Carrousel enregistré. Les modifications sont visibles sur le site.');
     } catch (e) {
       await Promise.all(uploadedUrls.map((url) => deleteImageByUrl(url)));
@@ -185,10 +186,13 @@ export default function ManageHeroSlides() {
               <ImageUploader
                 label="Image principale"
                 currentUrl={slide.image_url}
+                selectedUrl={slide._url}
                 file={slide._file}
-                onFileChange={(file) => updateSlide(slide.id, { _file: file, _removed: false })}
+                onFileChange={(file) => updateSlide(slide.id, { _file: file, _url: null, _removed: false })}
+                onUrlChange={(url) => updateSlide(slide.id, { _url: url })}
+                onKeep={() => updateSlide(slide.id, { _removed: false })}
                 removed={slide._removed}
-                onRemove={() => updateSlide(slide.id, { _removed: true })}
+                onRemove={() => updateSlide(slide.id, { _file: null, _url: null, _removed: true })}
               />
             </section>
           ))}

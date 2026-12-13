@@ -21,6 +21,7 @@ export default function ManageContent() {
 
   const [values, setValues] = useState({});
   const [file, setFile] = useState(null);
+  const [selectedImageUrl, setSelectedImageUrl] = useState(null);
   const [imageRemoved, setImageRemoved] = useState(false);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState('');
@@ -37,6 +38,7 @@ export default function ManageContent() {
     });
     setValues(next);
     setFile(null);
+    setSelectedImageUrl(null);
     setImageRemoved(false);
     setFormError('');
   }, [current, loading, rows, get, section]);
@@ -65,6 +67,7 @@ export default function ManageContent() {
       const oldUrl = rows[current]?.image_url || null;
       let image_url = oldUrl;
       if (file) image_url = await uploadImage(file, 'content');
+      else if (selectedImageUrl) image_url = selectedImageUrl;
       else if (imageRemoved) image_url = null;
 
       const payload = { key: current, image_url, data: {}, updated_by: user?.id };
@@ -130,8 +133,11 @@ export default function ManageContent() {
                   <ImageUploader
                     label={f.label}
                     currentUrl={rows[current]?.image_url}
+                    selectedUrl={selectedImageUrl}
                     file={file}
                     onFileChange={setFile}
+                    onUrlChange={setSelectedImageUrl}
+                    onKeep={() => setImageRemoved(false)}
                     removed={imageRemoved}
                     onRemove={() => setImageRemoved(true)}
                   />

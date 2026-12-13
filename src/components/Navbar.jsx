@@ -12,6 +12,7 @@ const mainLinks = [
 
 const aboutLinks = [
   { to: '/a-propos', label: 'Présentation', hint: 'Notre histoire, notre mission et nos valeurs' },
+  { to: '/maman-nathalie', label: 'Maman Nathalie', hint: 'Son histoire et son engagement' },
   { to: '/equipe', label: 'Équipe', hint: 'Les femmes et les hommes de la Fondation' },
 ];
 

@@ -66,6 +66,8 @@ Les axes affichés sur la page d'accueil se gèrent dans `/admin/axes` : l'admin
 modifier, supprimer et réordonner les axes. Les trois engagements existants sont repris automatiquement
 comme contenu initial ; les axes sont enregistrés dans `site_content` (clé `home_axes`), sans migration.
 
+Dans les champs photo de l'administration, les administrateurs peuvent choisir un visuel déjà présent dans le bucket `media`, saisir une URL directe publique (par exemple une URL d’image Facebook) ou téléverser une nouvelle image. La sélection d’une image existante ou d’une URL ne copie pas le fichier dans Storage. Les liens de publication Facebook ne sont pas des liens directs d’image et les URL de photos peuvent expirer.
+
 Les photos de contenu sont affichées en entier dans leurs cadres, sans recadrage. Sur l'accueil,
 la rubrique « Nos dernières actions » présente les trois projets réalisés les plus récents pour lesquels
 une photo a été renseignée. Le bouton « Installer l'application » est proposé dans la barre de navigation
@@ -79,6 +81,8 @@ est mémorisée pour la session de cet onglet.
 Les Prix Nathalie Musau et Thérèse Ndelela sont mis en avant sur l'accueil. Le menu « Nos Prix » permet
 d’accéder à chacune de leurs pages. Leurs titres, descriptions et visuels se règlent dans Pages > Prix Nathalie Musau
 et Pages > Prix Thérèse Ndelela.
+La présentation d’accueil de Maman Nathalie est réduite à son premier paragraphe ; le lien « Voir plus »
+ouvre `/maman-nathalie`, son portrait détaillé éditable dans Pages > Accueil : Maman Nathalie Musau.
 Dans l'administration, les réglages des pages publiques sont regroupés sous « Pages » dans le menu latéral.
 La page « Équipe » est accessible sous le menu « À propos » et se gère dans `/admin/equipe` : titre,
 introduction, profils des membres, photos, fonctions, liens sociaux et ordre d’affichage. Les profils sont
@@ -140,7 +144,8 @@ messages récents, prochains événements, liste « À finaliser », brouillon r
 
 ## Galerie photos (page Prix Thérèse Ndelela)
 
-Affichée juste sous le texte de la page. Gestion dans `/admin/galerie` : envoi de plusieurs photos à la fois,
-légendes, réordonnancement (flèches), suppression. Sur le site : grille type « masonry » et visionneuse plein
+Affichée juste sous le texte de la page. Gestion dans `/admin/galerie` : réutilisation des images du bucket
+`media`, URL directe, envoi de plusieurs photos à la fois, légendes, réordonnancement (flèches), suppression
+de l’entrée de galerie (le fichier source reste disponible). Sur le site : grille type « masonry » et visionneuse plein
 écran (flèches clavier, balayage tactile, Échap). Le titre et l'introduction se modifient dans
 Contenus du site > Page « Prix Thérèse Ndelela ».

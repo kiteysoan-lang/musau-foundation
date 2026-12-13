@@ -31,12 +31,12 @@ export const SECTIONS = [
   {
     key: 'founder',
     label: 'Accueil : Maman Nathalie Musau',
-    where: 'Juste après le hero, photo à gauche et histoire à droite',
-    path: '/',
+    where: 'Introduction sur l’accueil et récit complet sur la page Maman Nathalie',
+    path: '/maman-nathalie',
     fields: [
       text('title', 'Titre', 'Maman Nathalie Musau', { required: true, max: 160 }),
       text('subtitle', 'Sous-titre', 'Fondatrice de la Fondation Musau', { max: 200 }),
-      area('content', 'Son histoire', "À l'âge de deux ans, Nathalie Musau perd l'usage de ses membres inférieurs à cause de la poliomyélite. Très tôt, elle apprend à vivre et à avancer autrement.\n\nDe cette épreuve est née une conviction : le handicap n'est pas une fin, et personne ne devrait y faire face seul. Soutenue par sa famille, elle a choisi de consacrer sa vie aux personnes en situation de handicap et à celles qui les accompagnent.\n\nAujourd'hui, à travers la Fondation Musau, elle tend la main à celles et ceux qui ont besoin qu'on croie en eux.", 10, { required: true }),
+      area('content', 'Introduction et histoire complète', "À l'âge de deux ans, Nathalie Musau perd l'usage de ses membres inférieurs à cause de la poliomyélite. Très tôt, elle apprend à vivre et à avancer autrement.\n\nDe cette épreuve est née une conviction : le handicap n'est pas une fin, et personne ne devrait y faire face seul. Soutenue par sa famille, elle a choisi de consacrer sa vie aux personnes en situation de handicap et à celles qui les accompagnent.\n\nAujourd'hui, à travers la Fondation Musau, elle tend la main à celles et ceux qui ont besoin qu'on croie en eux.", 10, { required: true, hint: 'Le premier paragraphe est affiché en introduction sur l’accueil. L’histoire complète est publiée sur la page Maman Nathalie.' }),
       area('quote', 'Citation mise en avant (facultatif)', '', 2, { max: 300 }),
       image('Photo de Maman Nathalie', 'Format portrait (4:5) conseillé.'),
     ],

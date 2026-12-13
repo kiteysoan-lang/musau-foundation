@@ -23,6 +23,7 @@ export default function ManageNews() {
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(emptyForm);
   const [file, setFile] = useState(null);
+  const [selectedImageUrl, setSelectedImageUrl] = useState(null);
   const [imageRemoved, setImageRemoved] = useState(false);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState('');
@@ -61,6 +62,7 @@ export default function ManageNews() {
     setEditing(null);
     setForm(emptyForm);
     setFile(null);
+    setSelectedImageUrl(null);
     setImageRemoved(false);
     setFormError('');
     setModalOpen(true);
@@ -70,6 +72,7 @@ export default function ManageNews() {
     setEditing(p);
     setForm({ title: p.title, excerpt: p.excerpt || '', content: p.content, published: p.published });
     setFile(null);
+    setSelectedImageUrl(null);
     setImageRemoved(false);
     setFormError('');
     setModalOpen(true);
@@ -95,6 +98,7 @@ export default function ManageNews() {
       let image_url = editing?.image_url || null;
       const oldUrl = editing?.image_url || null;
       if (file) image_url = await uploadImage(file, 'posts');
+      else if (selectedImageUrl) image_url = selectedImageUrl;
       else if (imageRemoved) image_url = null;
 
       // Slug : conservé en modification, généré (et rendu unique) à la création
@@ -236,7 +240,7 @@ export default function ManageNews() {
             <textarea id="content" name="content" rows={10} className="input" value={form.content} onChange={onChange} required />
             <p className="mt-1 text-xs text-slate-500">Séparez les paragraphes par une ligne vide.</p>
           </div>
-          <ImageUploader currentUrl={editing?.image_url} file={file} onFileChange={setFile} removed={imageRemoved} onRemove={() => setImageRemoved(true)} />
+          <ImageUploader currentUrl={editing?.image_url} selectedUrl={selectedImageUrl} file={file} onFileChange={setFile} onUrlChange={setSelectedImageUrl} onKeep={() => setImageRemoved(false)} removed={imageRemoved} onRemove={() => setImageRemoved(true)} />
           <label className="flex items-center gap-2 text-sm font-medium text-slate-700">
             <input type="checkbox" name="published" checked={form.published} onChange={onChange} className="h-4 w-4 rounded border-slate-300 text-navy-700" />
             Publier immédiatement (sinon enregistré en brouillon)

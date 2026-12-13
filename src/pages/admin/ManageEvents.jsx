@@ -23,6 +23,7 @@ export default function ManageEvents() {
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(emptyForm);
   const [file, setFile] = useState(null);
+  const [selectedImageUrl, setSelectedImageUrl] = useState(null);
   const [imageRemoved, setImageRemoved] = useState(false);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState('');
@@ -61,6 +62,7 @@ export default function ManageEvents() {
     setEditing(null);
     setForm(emptyForm);
     setFile(null);
+    setSelectedImageUrl(null);
     setImageRemoved(false);
     setFormError('');
     setModalOpen(true);
@@ -78,6 +80,7 @@ export default function ManageEvents() {
       published: ev.published,
     });
     setFile(null);
+    setSelectedImageUrl(null);
     setImageRemoved(false);
     setFormError('');
     setModalOpen(true);
@@ -105,6 +108,7 @@ export default function ManageEvents() {
       const oldUrl = editing?.image_url || null;
       let image_url = oldUrl;
       if (file) image_url = await uploadImage(file, 'events');
+      else if (selectedImageUrl) image_url = selectedImageUrl;
       else if (imageRemoved) image_url = null;
 
       const payload = {
@@ -241,10 +245,10 @@ export default function ManageEvents() {
             <textarea id="description" name="description" rows={5} className="input" value={form.description} onChange={onChange} />
           </div>
           <div>
-            <label htmlFor="link_url" className="label">Lien d'information ou d'inscription (facultatif)</label>
+            <label htmlFor="link_url" className="label">Lien d&apos;information ou d&apos;inscription (facultatif)</label>
             <input id="link_url" name="link_url" className="input" value={form.link_url} onChange={onChange} placeholder="https://…" />
           </div>
-          <ImageUploader currentUrl={editing?.image_url} file={file} onFileChange={setFile} removed={imageRemoved} onRemove={() => setImageRemoved(true)} />
+          <ImageUploader currentUrl={editing?.image_url} selectedUrl={selectedImageUrl} file={file} onFileChange={setFile} onUrlChange={setSelectedImageUrl} onKeep={() => setImageRemoved(false)} removed={imageRemoved} onRemove={() => setImageRemoved(true)} />
           <label className="flex items-center gap-2 text-sm font-medium text-slate-700">
             <input type="checkbox" name="published" checked={form.published} onChange={onChange} className="h-4 w-4 rounded border-slate-300" />
             Publié sur le site

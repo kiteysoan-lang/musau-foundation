@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ExternalLink, Loader2, Trash2, Upload } from 'lucide-react';
-import { deleteImageByUrl, supabase, uploadImage } from '../../lib/supabaseClient';
+import { ArrowLeft, ArrowRight, ExternalLink, ImagePlus, Link2, Loader2, Trash2, Upload } from 'lucide-react';
+import { deleteImageByUrl, listStoredImages, supabase, uploadImage } from '../../lib/supabaseClient';
 import { errorMessage } from '../../lib/utils';
 import ConfirmDialog from '../../components/ConfirmDialog';
+import Modal from '../../components/Modal';
 import { EmptyState, ErrorBox, Spinner } from '../../components/Spinner';
 
 const GALLERIES = [{ key: 'prize', label: 'Prix Thérèse Ndelela', path: '/prix-therese-ndelela' }];
@@ -19,10 +20,19 @@ export default function ManageGallery() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [uploading, setUploading] = useState(null);
+  const [chooserOpen, setChooserOpen] = useState(false);
+  const [storedImages, setStoredImages] = useState([]);
+  const [loadingStoredImages, setLoadingStoredImages] = useState(false);
+  const [storedImagesError, setStoredImagesError] = useState('');
+  const [imageSearch, setImageSearch] = useState('');
+  const [externalUrl, setExternalUrl] = useState('');
+  const [addingUrl, setAddingUrl] = useState(false);
+  const [chooserError, setChooserError] = useState('');
   const [busyId, setBusyId] = useState(null);
   const [toDelete, setToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const inputRef = useRef(null);
+  const storedImagesLoaded = useRef(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -47,6 +57,56 @@ export default function ManageGallery() {
   useEffect(() => {
     load();
   }, [load]);
+
+  useEffect(() => {
+    if (!chooserOpen || storedImagesLoaded.current || storedImagesError) return;
+    storedImagesLoaded.current = true;
+    setLoadingStoredImages(true);
+    listStoredImages()
+      .then(setStoredImages)
+      .catch((err) => {
+        storedImagesLoaded.current = false;
+        setStoredImagesError(errorMessage(err, 'Impossible de charger les images déjà stockées.'));
+      })
+      .finally(() => setLoadingStoredImages(false));
+  }, [chooserOpen, storedImagesError]);
+
+  const addPhotoUrl = async (url) => {
+    setAddingUrl(true);
+    setChooserError('');
+    setNotice('');
+    try {
+      const nextPos = photos.reduce((max, photo) => Math.max(max, photo.position), 0) + 1;
+      const { data, error: err } = await supabase
+        .from('gallery_photos')
+        .insert({ gallery: current.key, image_url: url, position: nextPos })
+        .select()
+        .single();
+      if (err) throw err;
+      setPhotos((list) => [...list, data]);
+      setNotice('Photo ajoutée à la galerie.');
+      setChooserOpen(false);
+    } catch (err) {
+      setChooserError(errorMessage(err, "La photo n'a pas pu être ajoutée."));
+    } finally {
+      setAddingUrl(false);
+    }
+  };
+
+  const addExternalUrl = () => {
+    let parsed;
+    try {
+      parsed = new URL(externalUrl.trim());
+    } catch {
+      setChooserError('Saisissez une URL complète et valide commençant par https://.');
+      return;
+    }
+    if (!['https:', 'http:'].includes(parsed.protocol)) {
+      setChooserError('L’URL doit commencer par http:// ou https://.');
+      return;
+    }
+    addPhotoUrl(parsed.href);
+  };
 
   const onFiles = async (e) => {
     const files = Array.from(e.target.files || []);
@@ -137,7 +197,7 @@ export default function ManageGallery() {
       if (err) throw err;
       await deleteImageByUrl(toDelete.image_url);
       setPhotos((list) => list.filter((p) => p.id !== toDelete.id));
-      setNotice('Photo supprimée.');
+      setNotice('Photo retirée de la galerie.');
     } catch (err) {
       setError(errorMessage(err, 'Suppression impossible.'));
     } finally {
@@ -158,7 +218,10 @@ export default function ManageGallery() {
             Voir sur le site <ExternalLink className="h-4 w-4" aria-hidden="true" />
           </Link>
           <input ref={inputRef} type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif" className="hidden" onChange={onFiles} />
-          <button onClick={() => inputRef.current?.click()} className="btn-primary !py-2" disabled={Boolean(uploading)}>
+          <button onClick={() => { setChooserError(''); setChooserOpen(true); }} className="btn-outline !py-2" disabled={Boolean(uploading)}>
+            <ImagePlus className="h-4 w-4" aria-hidden="true" /> Choisir une image
+          </button>
+          <button type="button" onClick={() => inputRef.current?.click()} className="btn-primary !py-2" disabled={Boolean(uploading)}>
             {uploading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Upload className="h-4 w-4" aria-hidden="true" />}
             {uploading ? `Envoi ${uploading.done}/${uploading.total}…` : 'Ajouter des photos'}
           </button>
@@ -176,7 +239,7 @@ export default function ManageGallery() {
       )}
 
       <p className="mt-4 text-sm text-slate-600">
-        Galerie : <span className="font-semibold text-ink">{current.label}</span>. Le titre et le texte d'introduction se modifient dans{' '}
+        Galerie : <span className="font-semibold text-ink">{current.label}</span>. Le titre et le texte d&apos;introduction se modifient dans{' '}
         <Link to="/admin/contenus?section=prize" className="font-medium text-navy-700 underline">Contenus du site</Link>. JPG, PNG, WEBP ou GIF, 5 Mo maximum par photo.
       </p>
 
@@ -185,8 +248,8 @@ export default function ManageGallery() {
         {loading && <Spinner />}
         {!loading && error && <ErrorBox message={error} onRetry={load} />}
         {!loading && photos.length === 0 && !error && (
-          <EmptyState title="Aucune photo" text="Sélectionnez une ou plusieurs photos pour créer la galerie.">
-            <button onClick={() => inputRef.current?.click()} className="btn-primary">Ajouter des photos</button>
+          <EmptyState title="Aucune photo" text="Choisissez une image déjà stockée, collez une URL directe ou téléversez de nouvelles photos.">
+            <button onClick={() => { setChooserError(''); setChooserOpen(true); }} className="btn-primary">Choisir une image</button>
           </EmptyState>
         )}
         {!loading && photos.length > 0 && (
@@ -228,6 +291,41 @@ export default function ManageGallery() {
           </ul>
         )}
       </div>
+
+      <Modal open={chooserOpen} title="Ajouter une photo à la galerie" onClose={() => !addingUrl && setChooserOpen(false)} wide>
+        <div className="space-y-5">
+          <div>
+            <label htmlFor="gallery-image-search" className="label">Images déjà stockées sur le serveur</label>
+            <input id="gallery-image-search" className="input" value={imageSearch} onChange={(event) => setImageSearch(event.target.value)} placeholder="Rechercher par nom…" />
+            {loadingStoredImages && <p className="mt-3 flex items-center gap-2 text-sm text-slate-600"><Loader2 className="h-4 w-4 animate-spin" /> Chargement des images…</p>}
+            {storedImagesError && <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800" role="alert">{storedImagesError}</p>}
+            {!loadingStoredImages && !storedImagesError && storedImages.length === 0 && <p className="mt-3 text-sm text-slate-600">Aucune image disponible dans le stockage.</p>}
+            {storedImagesError && <button type="button" className="mt-2 text-sm font-semibold text-navy-700 hover:underline" onClick={() => setStoredImagesError('')}>Réessayer</button>}
+            {storedImages.length > 0 && (
+              <div className="mt-3 grid max-h-80 grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3 md:grid-cols-4">
+                {storedImages.filter((image) => image.path.toLowerCase().includes(imageSearch.trim().toLowerCase())).map((image) => (
+                  <button key={image.path} type="button" onClick={() => addPhotoUrl(image.url)} disabled={addingUrl} className="overflow-hidden rounded-lg border border-slate-200 text-left hover:border-navy-500 disabled:opacity-50" title={`Ajouter ${image.path}`}>
+                    <span className="flex h-24 items-center justify-center bg-mist"><img src={image.url} alt="" loading="lazy" className="h-full w-full object-contain p-1" /></span>
+                    <span className="block truncate px-2 py-1.5 text-xs text-slate-700">{image.path}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          {chooserError && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800" role="alert">{chooserError}</p>}
+          <div className="border-t border-slate-200 pt-4">
+            <label htmlFor="gallery-external-url" className="label">Ou utiliser une URL directe d’image (Facebook, autre site…)</label>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <input id="gallery-external-url" type="url" className="input" value={externalUrl} onChange={(event) => { setExternalUrl(event.target.value); setChooserError(''); }} placeholder="https://…" />
+              <button type="button" className="btn-primary shrink-0" onClick={addExternalUrl} disabled={addingUrl}>
+                {addingUrl ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Link2 className="h-4 w-4" aria-hidden="true" />}
+                Utiliser cette URL
+              </button>
+            </div>
+            <p className="mt-2 text-xs text-slate-500">Collez le lien direct du fichier image, pas l’adresse d’une publication. L’image doit être publique ; elle ne sera pas copiée sur le serveur.</p>
+          </div>
+        </div>
+      </Modal>
 
       <ConfirmDialog
         open={Boolean(toDelete)}

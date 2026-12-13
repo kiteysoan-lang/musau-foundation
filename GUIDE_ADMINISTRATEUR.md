@@ -45,7 +45,7 @@ Un brouillon rapide n’est pas publié. Pour le compléter ou le publier, ouvre
 
 1. Dans **Pages**, ouvrez la rubrique à modifier.
 2. Modifiez les champs souhaités.
-3. Pour une photo, choisissez **Changer l’image** ou **Choisir une image**. Pour la retirer, sélectionnez **Retirer l’image**.
+3. Pour une photo, choisissez **Choisir une image** pour sélectionner un fichier déjà stocké ou coller une URL directe. Utilisez **Téléverser une nouvelle image** uniquement si le visuel n’est pas encore disponible. Pour la retirer, sélectionnez **Retirer l’image**.
 4. Cliquez sur **Enregistrer la rubrique**.
 5. Utilisez **Voir sur le site** pour vérifier le résultat.
 
@@ -73,6 +73,12 @@ Ouvrez **Pages → Accueil : bannière**. Pour chaque diapositive, vous pouvez :
 - supprimer une diapositive.
 
 Cliquez sur **Enregistrer le carrousel** pour publier les changements. Seules les diapositives activées sont affichées.
+
+### Présentation de Maman Nathalie
+
+La section de la page d’accueil affiche maintenant le premier paragraphe de son histoire et un bouton **Voir plus**, qui mène à la page portrait **Maman Nathalie** (`/maman-nathalie`). La page complète reprend l’histoire et la citation enregistrées dans **Pages → Accueil : Maman Nathalie Musau**.
+
+Pour mettre à jour le portrait, modifiez le titre, le sous-titre, l’histoire, la citation ou la photo dans cette rubrique, puis cliquez sur **Enregistrer la rubrique**. Le premier paragraphe sert d’introduction sur l’accueil ; le texte complet reste lisible sur la page portrait.
 
 ### Gérer les axes de la page d’accueil
 
@@ -137,11 +143,11 @@ Les événements à venir publiés sont présentés sur le site. Les événement
 
 ### Galerie photos
 
-Ouvrez **Contenu → Galerie photos** pour ajouter plusieurs photos à la galerie du Prix Thérèse Ndelela.
+Ouvrez **Contenu → Galerie photos** pour ajouter des photos à la galerie du Prix Thérèse Ndelela. Vous pouvez réutiliser une image déjà stockée, coller une URL directe ou téléverser une ou plusieurs nouvelles photos.
 
 - Saisissez une légende si nécessaire ; elle est enregistrée quand vous quittez le champ.
 - Utilisez les flèches pour changer l’ordre des photos.
-- Utilisez l’icône de suppression pour retirer une photo.
+- Utilisez l’icône de suppression pour retirer une photo de la galerie. Le fichier source reste disponible pour être réutilisé.
 
 ### Musau TV
 
@@ -164,6 +170,8 @@ Les messages envoyés depuis les formulaires du site, y compris « Écrire à Ma
 
 - Formats acceptés : JPG, PNG, WEBP et GIF.
 - Taille maximale : **5 Mo par image**.
+- Pour éviter les doublons, choisissez une image déjà présente dans le stockage du site. Une URL directe d’image publique peut aussi être utilisée sans copier le fichier sur le serveur ; une adresse de publication Facebook ne suffit pas.
+- Les liens directs de photos Facebook peuvent expirer ou empêcher l’affichage sur d’autres sites. Vérifiez le visuel après enregistrement et privilégiez un lien stable.
 - Les photos sont affichées dans leur cadre sans recadrage ; privilégiez une image nette et adaptée au sujet.
 - Pour chaque changement, cliquez sur le bouton d’enregistrement de la rubrique ou de la fiche.
 - Après publication, vérifiez toujours la page publique, idéalement aussi sur téléphone.

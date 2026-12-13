@@ -9,6 +9,7 @@ import { FullScreenSpinner } from './components/Spinner';
 
 import Home from './pages/Home';
 import About from './pages/About';
+import FounderStory from './pages/FounderStory';
 import Team from './pages/Team';
 import Projects from './pages/Projects';
 import News from './pages/News';
@@ -60,6 +61,7 @@ export default function App() {
           <Route element={<PublicLayout />}>
             <Route path="/" element={<Home />} />
             <Route path="/a-propos" element={<About />} />
+            <Route path="/maman-nathalie" element={<FounderStory />} />
             <Route path="/equipe" element={<Team />} />
             <Route path="/actions" element={<Projects />} />
             <Route path="/prix-therese-ndelela" element={<Prize />} />

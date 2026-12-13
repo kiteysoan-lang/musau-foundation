@@ -1,3 +1,5 @@
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useSiteContent } from '../hooks/useSiteContent';
 import EditShortcut from './EditShortcut';
 import Watermark from './Watermark';
@@ -16,6 +18,8 @@ export default function FounderSection() {
   if (!content) return null;
 
   const paragraphs = (content.content || '').split(/\n{2,}/).filter(Boolean);
+  const introduction = paragraphs[0] || content.founder_text || '';
+  const preview = introduction.length > 260 ? `${introduction.slice(0, 257).trimEnd()}…` : introduction;
 
   return (
     <section className="relative overflow-hidden bg-sun-100 py-16 sm:py-20" aria-labelledby="fondatrice-titre">
@@ -39,16 +43,10 @@ export default function FounderSection() {
             {content.title}
           </h2>
           {content.subtitle && <p className="mt-2 text-lg font-medium text-sun-600">{content.subtitle}</p>}
-          <div className="mt-6 space-y-4 text-lg leading-relaxed text-slate-700">
-            {paragraphs.map((p, i) => (
-              <p key={i} className="whitespace-pre-line">{p}</p>
-            ))}
-          </div>
-          {content.quote && (
-            <blockquote className="mt-6 border-l-4 border-sun-500 pl-5 font-display text-xl font-bold leading-snug text-navy-800">
-              {content.quote}
-            </blockquote>
-          )}
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-700">{preview}</p>
+          <Link to="/maman-nathalie" className="btn-primary mt-6">
+            Voir plus <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

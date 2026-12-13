@@ -24,6 +24,7 @@ function createMember() {
     image_url: null,
     socials: { facebook: '', instagram: '', linkedin: '', whatsapp: '' },
     _file: null,
+    _url: null,
     _removed: false,
   };
 }
@@ -62,6 +63,7 @@ export default function ManageTeam() {
       ...member,
       socials: { facebook: '', instagram: '', linkedin: '', whatsapp: '', ...member.socials },
       _file: null,
+      _url: null,
       _removed: false,
     })));
     setError('');
@@ -105,7 +107,7 @@ export default function ManageTeam() {
     const incomplete = members.find((member) => (
       member.name.trim().length < 2
       || member.role.trim().length < 2
-      || (!member._file && (member._removed || !member.image_url))
+      || (!member._file && !member._url && (member._removed || !member.image_url))
     ));
     if (incomplete) {
       setError('Chaque membre doit avoir un nom, une fonction et une photo.');
@@ -128,7 +130,7 @@ export default function ManageTeam() {
         if (member._file) {
           imageUrl = await uploadImage(member._file, 'team');
           uploadedUrls.push(imageUrl);
-        }
+        } else if (member._url) imageUrl = member._url;
         savedMembers.push({
           id: member.id,
           name: member.name.trim(),
@@ -154,7 +156,7 @@ export default function ManageTeam() {
       const removedUrls = [...savedUrls.current].filter((url) => !retainedUrls.has(url));
       savedUrls.current = retainedUrls;
       await Promise.all(removedUrls.map((url) => deleteImageByUrl(url)));
-      setMembers(savedMembers.map((member) => ({ ...member, _file: null, _removed: false })));
+      setMembers(savedMembers.map((member) => ({ ...member, _file: null, _url: null, _removed: false })));
       setNotice('La page Équipe a été enregistrée et les changements sont visibles sur le site.');
     } catch (saveError) {
       await Promise.all(uploadedUrls.map((url) => deleteImageByUrl(url)));
@@ -234,10 +236,13 @@ export default function ManageTeam() {
             <ImageUploader
               label="Photo du membre *"
               currentUrl={member.image_url}
+              selectedUrl={member._url}
               file={member._file}
-              onFileChange={(file) => updateMember(member.id, { _file: file, _removed: false })}
+              onFileChange={(file) => updateMember(member.id, { _file: file, _url: null, _removed: false })}
+              onUrlChange={(url) => updateMember(member.id, { _url: url })}
+              onKeep={() => updateMember(member.id, { _removed: false })}
               removed={member._removed}
-              onRemove={() => updateMember(member.id, { _removed: true })}
+              onRemove={() => updateMember(member.id, { _file: null, _url: null, _removed: true })}
             />
             <div className="grid gap-4 sm:grid-cols-2">
               {SOCIAL_FIELDS.map(({ key, label }) => (
