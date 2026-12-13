@@ -37,6 +37,16 @@ export default function HeroSlider({ slides }) {
         if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
       }}
     >
+      {slide.image_url && (
+        <img
+          key={slide.image_url}
+          src={slide.image_url}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 z-0 h-full w-full object-cover object-center"
+        />
+      )}
+      <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-[#061b35]/95 via-[#08264c]/80 to-[#08264c]/40" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-32 -top-40 h-[30rem] w-[30rem] rounded-full border border-white/10 sm:-right-20" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-16 -top-28 h-[25rem] w-[25rem] rounded-full border border-cyan-100/10" aria-hidden="true" />
       <svg className="pointer-events-none absolute inset-x-0 top-0 h-28 w-full opacity-40" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
@@ -48,8 +58,8 @@ export default function HeroSlider({ slides }) {
         <path d="M0 80c230-95 460 75 720 0s470-50 720 0" fill="none" stroke="#a4f0f3" strokeOpacity=".35" strokeWidth="2" />
       </svg>
 
-      <div className="container-page relative grid min-h-[620px] items-center gap-8 py-12 sm:min-h-[590px] sm:py-16 lg:min-h-[640px] lg:grid-cols-2 lg:gap-12 lg:py-20">
-        <div className="relative z-10 lg:order-1">
+      <div className="container-page relative flex min-h-[620px] items-center py-12 sm:min-h-[590px] sm:py-16 lg:min-h-[640px] lg:py-20">
+        <div className="relative z-10 max-w-3xl">
           <EditShortcut section="hero_slides" className="mb-4" />
           <div className="mb-8 inline-flex items-center gap-3 rounded-xl bg-white px-3 py-2 shadow-lg shadow-navy-950/10">
             <img src="/logo.jpeg" alt="Fondation Musau" className="h-11 w-auto max-w-[190px] object-contain sm:h-14" />
@@ -90,45 +100,27 @@ export default function HeroSlider({ slides }) {
           )}
         </div>
 
-        <div className="relative order-2 mx-auto flex h-64 w-full max-w-sm items-center justify-center sm:h-80 lg:order-2 lg:h-[420px] lg:max-w-none">
-          <div className="absolute inset-4 rotate-3 rounded-[2rem] bg-cyan-100/10 ring-1 ring-white/15 sm:inset-8" aria-hidden="true" />
-          <div className="absolute inset-8 -rotate-3 rounded-[2rem] border border-white/20 sm:inset-12" aria-hidden="true" />
-          {slide.image_url ? (
-            <div className="relative z-10 h-[82%] w-[82%] overflow-hidden rounded-[1.6rem] shadow-2xl shadow-navy-950/40 ring-4 ring-white/20">
-              <img
-                key={slide.image_url}
-                src={slide.image_url}
-                alt={slide.title}
-                className="absolute inset-0 h-full w-full object-contain object-center"
-              />
-            </div>
-          ) : (
-            <div className="relative z-10 flex h-[82%] w-[82%] items-center justify-center overflow-hidden rounded-[1.6rem] bg-white/10 p-8 shadow-2xl ring-1 ring-white/20 backdrop-blur-sm">
-              <img src="/logo.jpeg" alt="" className="max-h-40 w-full rounded-lg object-contain" />
-            </div>
-          )}
-          {activeSlides.length > 1 && (
-            <div className="absolute inset-x-0 top-1/2 z-20 flex -translate-y-1/2 justify-between px-0 sm:-inset-x-5 sm:px-0">
-              <button
-                type="button"
-                aria-label="Diapositive précédente"
-                onClick={() => navigate(-1)}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-navy-900 shadow-lg transition hover:scale-105 hover:bg-sun-400 sm:h-12 sm:w-12"
-              >
-                <ChevronLeft className="h-6 w-6" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                aria-label="Diapositive suivante"
-                onClick={() => navigate(1)}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-navy-900 shadow-lg transition hover:scale-105 hover:bg-sun-400 sm:h-12 sm:w-12"
-              >
-                <ChevronRight className="h-6 w-6" aria-hidden="true" />
-              </button>
-            </div>
-          )}
-        </div>
       </div>
+      {activeSlides.length > 1 && (
+        <div className="pointer-events-none absolute inset-x-2 top-1/2 z-20 flex -translate-y-1/2 justify-between sm:inset-x-5 lg:inset-x-8">
+          <button
+            type="button"
+            aria-label="Diapositive précédente"
+            onClick={() => navigate(-1)}
+            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-navy-900 shadow-lg transition hover:scale-105 hover:bg-sun-400 sm:h-12 sm:w-12"
+          >
+            <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Diapositive suivante"
+            onClick={() => navigate(1)}
+            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-navy-900 shadow-lg transition hover:scale-105 hover:bg-sun-400 sm:h-12 sm:w-12"
+          >
+            <ChevronRight className="h-6 w-6" aria-hidden="true" />
+          </button>
+        </div>
+      )}
     </section>
   );
 }

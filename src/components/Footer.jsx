@@ -31,6 +31,7 @@ export default function Footer() {
             <li><Link className="hover:text-sun-400" to="/a-propos">À propos</Link></li>
             <li><Link className="hover:text-sun-400" to="/equipe">Équipe</Link></li>
             <li><Link className="hover:text-sun-400" to="/actions">Nos actions</Link></li>
+            <li><Link className="hover:text-sun-400" to="/prix-nathalie-musau">Prix Nathalie Musau</Link></li>
             <li><Link className="hover:text-sun-400" to="/prix-therese-ndelela">Prix Thérèse Ndelela</Link></li>
             <li><Link className="hover:text-sun-400" to="/actualites">Actualités</Link></li>
             <li><Link className="hover:text-sun-400" to="/evenements">Événements à venir</Link></li>

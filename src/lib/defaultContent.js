@@ -153,6 +153,23 @@ export const SECTIONS = [
     ],
   },
   {
+    key: 'prize_nathalie',
+    label: 'Page « Prix Nathalie Musau »',
+    where: 'Page dédiée au Prix Nathalie Musau',
+    path: '/prix-nathalie-musau',
+    fields: [
+      text('title', 'Titre', 'Prix Nathalie Musau', { required: true, max: 160 }),
+      text('subtitle', 'Sous-titre', 'Célébrer l’engagement en faveur de l’inclusion et de l’autonomie', { max: 200 }),
+      area('content', 'Texte de présentation', 'Le Prix Nathalie Musau met à l’honneur les engagements qui contribuent à la dignité, à l’inclusion et à l’autonomie des personnes en situation de handicap.\n\nLa Fondation Musau présente ici les objectifs, les critères et les modalités de ce Prix. Ces informations peuvent être précisées par l’administration.', 12, { required: true }),
+      area('quote', 'Citation mise en avant (facultatif)', '', 2, { max: 300 }),
+      image('Visuel du Prix Nathalie Musau', 'Format portrait (4:5) conseillé.'),
+      heading('Bandeau du bas'),
+      text('cta_title', 'Titre', 'En savoir plus sur le Prix Nathalie Musau', { max: 160 }),
+      text('cta_text', 'Texte', 'Contactez la Fondation pour obtenir des informations sur ce Prix.', { max: 300 }),
+      text('cta_label', 'Texte du bouton (vers Contact)', 'Nous contacter', { max: 40 }),
+    ],
+  },
+  {
     key: 'donate',
     label: 'Page « Don »',
     where: 'Page Faire un don (Mobile Money, banque, partenariats)',

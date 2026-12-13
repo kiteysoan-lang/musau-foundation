@@ -18,6 +18,7 @@ const NAV = [
       { to: '/admin/axes', label: "Accueil : axes d’intervention", icon: Target },
       { to: '/admin/contenus?section=about', sectionKey: 'about', label: 'À propos', icon: Users },
       { to: '/admin/equipe', label: 'Équipe', icon: Users },
+      { to: '/admin/contenus?section=prize_nathalie', sectionKey: 'prize_nathalie', label: 'Prix Nathalie Musau', icon: Award },
       { to: '/admin/contenus?section=prize', sectionKey: 'prize', label: 'Prix Thérèse Ndelela', icon: Award },
       { to: '/admin/contenus?section=headers', sectionKey: 'headers', label: 'Actions, actualités et événements', icon: FileText },
       { to: '/admin/contenus?section=donate', sectionKey: 'donate', label: 'Faire un don', icon: HeartHandshake },

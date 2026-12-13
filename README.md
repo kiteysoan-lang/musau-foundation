@@ -27,6 +27,8 @@ npm run dev
 
 `/admin/login` — réservé aux profils dont `role = 'admin'`.
 
+Le guide d’utilisation du panneau d’administration est disponible dans [GUIDE_ADMINISTRATEUR.md](./GUIDE_ADMINISTRATEUR.md).
+
 ## À personnaliser avant la mise en ligne
 
 - `src/pages/Donate.jsx` : numéros Mobile Money et coordonnées bancaires (valeurs fictives).
@@ -48,7 +50,7 @@ et définissez les variables `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY`.
 
 Dans `/admin/contenus`, toutes les rubriques se modifient (textes et photos) :
 Maman Nathalie Musau, trois engagements, titres et appel au don de l'accueil,
-page À propos, page Prix Thérèse Ndelela, page Don (Mobile Money, banque), coordonnées / réseaux
+page À propos, pages Prix Nathalie Musau et Prix Thérèse Ndelela, page Don (Mobile Money, banque), coordonnées / réseaux
 sociaux / pied de page, en-têtes des pages Actions et Actualités. Les projets, articles et messages
 ont leurs propres écrans. Les administrateurs connectés voient aussi un bouton « Modifier cette
 section » sur le site public. Les champs de chaque rubrique sont déclarés dans
@@ -74,7 +76,9 @@ utilisés et les moyens de nous contacter pour une demande relative aux données
 Un message de la Présidente s'affiche à la première ouverture de l'accueil dans chaque onglet ; sa fermeture
 est mémorisée pour la session de cet onglet.
 
-Le Prix Thérèse Ndelela est aussi mis en avant sur l'accueil, avec son visuel et un lien vers sa page.
+Les Prix Nathalie Musau et Thérèse Ndelela sont mis en avant sur l'accueil. Le menu « Nos Prix » permet
+d’accéder à chacune de leurs pages. Leurs titres, descriptions et visuels se règlent dans Pages > Prix Nathalie Musau
+et Pages > Prix Thérèse Ndelela.
 Dans l'administration, les réglages des pages publiques sont regroupés sous « Pages » dans le menu latéral.
 La page « Équipe » est accessible sous le menu « À propos » et se gère dans `/admin/equipe` : titre,
 introduction, profils des membres, photos, fonctions, liens sociaux et ordre d’affichage. Les profils sont

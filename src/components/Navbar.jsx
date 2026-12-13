@@ -7,12 +7,17 @@ const mainLinks = [
   { to: '/', label: 'Accueil', end: true },
   { to: '/a-propos', label: 'À propos', submenu: true },
   { to: '/actions', label: 'Actions' },
-  { to: '/prix-therese-ndelela', label: 'Prix Thérèse Ndelela' },
+  { to: '/nos-prix', label: 'Nos Prix', submenu: true },
 ];
 
 const aboutLinks = [
   { to: '/a-propos', label: 'Présentation', hint: 'Notre histoire, notre mission et nos valeurs' },
   { to: '/equipe', label: 'Équipe', hint: 'Les femmes et les hommes de la Fondation' },
+];
+
+const prizeLinks = [
+  { to: '/prix-nathalie-musau', label: 'Prix Nathalie Musau', hint: 'Découvrir le Prix Nathalie Musau' },
+  { to: '/prix-therese-ndelela', label: 'Prix Thérèse Ndelela', hint: 'Honorer les mamans qui ne baissent jamais les bras' },
 ];
 
 const mediaLinks = [
@@ -81,11 +86,11 @@ function MediaMenu() {
   );
 }
 
-function AboutMenu() {
+function NavigationDropdown({ label, links }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   const { pathname } = useLocation();
-  const active = aboutLinks.some((link) => pathname === link.to || pathname.startsWith(`${link.to}/`));
+  const active = links.some((link) => pathname === link.to || pathname.startsWith(`${link.to}/`));
 
   useEffect(() => {
     setOpen(false);
@@ -115,13 +120,13 @@ function AboutMenu() {
           active || open ? 'bg-navy-50 text-navy-700' : 'text-slate-700 hover:bg-mist hover:text-navy-700'
         }`}
       >
-        À propos <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+        {label} <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
       {open && (
         <div role="menu" className="absolute left-0 top-full z-50 mt-2 w-72 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
-          {aboutLinks.map(({ to, label, hint }) => (
+          {links.map(({ to, label: linkLabel, hint }) => (
             <Link key={to} to={to} role="menuitem" className="block rounded-lg px-3 py-2.5 hover:bg-navy-50">
-              <span className="block text-sm font-semibold text-navy-800">{label}</span>
+                <span className="block text-sm font-semibold text-navy-800">{linkLabel}</span>
               <span className="block text-xs text-slate-500">{hint}</span>
             </Link>
           ))}
@@ -148,7 +153,7 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-1 xl:flex">
           {mainLinks.map((l) => l.submenu ? (
-            <AboutMenu key={l.to} />
+            <NavigationDropdown key={l.to} label={l.label} links={l.to === '/nos-prix' ? prizeLinks : aboutLinks} />
           ) : (
             <NavLink key={l.to} to={l.to} end={l.end} className={linkClass}>
               {l.label}
@@ -182,7 +187,7 @@ export default function Navbar() {
             {mainLinks.map((l) => l.submenu ? (
               <div key={l.to}>
                 <p className="mt-2 px-3 text-xs font-semibold text-slate-500">{l.label}</p>
-                {aboutLinks.map(({ to, label }) => (
+                {(l.to === '/nos-prix' ? prizeLinks : aboutLinks).map(({ to, label }) => (
                   <NavLink key={to} to={to} className={linkClass}>
                     <span className="pl-3">{label}</span>
                   </NavLink>

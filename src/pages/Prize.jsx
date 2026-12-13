@@ -6,13 +6,14 @@ import PageHeader from '../components/PageHeader';
 import PhotoGallery from '../components/PhotoGallery';
 import { ErrorBox, Spinner } from '../components/Spinner';
 
-export default function Prize() {
-  const { content, loading, error, reload } = useSiteContent('prize');
+export default function Prize({ contentKey = 'prize', showGallery = true }) {
+  const { content, loading, error, reload } = useSiteContent(contentKey);
+  const fallbackTitle = contentKey === 'prize_nathalie' ? 'Prix Nathalie Musau' : 'Prix Thérèse Ndelela';
 
   if (loading) {
     return (
       <>
-        <PageHeader title="Prix Thérèse Ndelela" />
+        <PageHeader title={fallbackTitle} />
         <Spinner />
       </>
     );
@@ -20,7 +21,7 @@ export default function Prize() {
   if (!content) {
     return (
       <>
-        <PageHeader title="Prix Thérèse Ndelela" />
+        <PageHeader title={fallbackTitle} />
         <div className="container-page py-12"><ErrorBox message={error || 'Contenu indisponible.'} onRetry={reload} /></div>
       </>
     );
@@ -35,7 +36,7 @@ export default function Prize() {
 
       <section className="py-14 sm:py-20">
         <div className="container-page">
-          <EditShortcut section="prize" className="mb-6" />
+          <EditShortcut section={contentKey} className="mb-6" />
           <div className="grid items-start gap-10 lg:grid-cols-5 lg:gap-14">
             <div className="lg:col-span-3">
               {lead && <p className="font-display text-2xl font-bold leading-snug text-navy-800 sm:text-3xl">{lead}</p>}
@@ -66,7 +67,7 @@ export default function Prize() {
         </div>
       </section>
 
-      <PhotoGallery galleryKey="prize" title={content.gallery_title} intro={content.gallery_text} />
+      {showGallery && <PhotoGallery galleryKey="prize" title={content.gallery_title} intro={content.gallery_text} />}
 
       <section className="bg-sun-500">
         <div className="container-page flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-center">

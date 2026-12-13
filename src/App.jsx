@@ -63,6 +63,7 @@ export default function App() {
             <Route path="/equipe" element={<Team />} />
             <Route path="/actions" element={<Projects />} />
             <Route path="/prix-therese-ndelela" element={<Prize />} />
+            <Route path="/prix-nathalie-musau" element={<Prize contentKey="prize_nathalie" showGallery={false} />} />
             <Route path="/evenements" element={<Events />} />
             <Route path="/musau-tv" element={<MusauTv />} />
             <Route path="/actualites" element={<News />} />

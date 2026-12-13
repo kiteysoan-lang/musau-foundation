@@ -155,6 +155,7 @@ export default function Dashboard() {
       { id: 'hero', label: 'Configurer le carrousel de la bannière', done: Array.isArray(get('hero_slides').slides) && get('hero_slides').slides.some((slide) => slide.enabled), to: '/admin/banniere' },
       { id: 'axes', label: 'Ajouter les axes de la Fondation', done: Array.isArray(get('home_axes').axes) && get('home_axes').axes.length >= 8, to: '/admin/axes' },
       { id: 'founder', label: 'Ajouter la photo de Maman Nathalie', done: Boolean(get('founder').image_url), to: '/admin/contenus?section=founder' },
+      { id: 'nathalie-prize', label: 'Ajouter le visuel du Prix Nathalie Musau', done: Boolean(get('prize_nathalie').image_url), to: '/admin/contenus?section=prize_nathalie' },
       { id: 'prize', label: 'Ajouter la photo de Thérèse Ndelela', done: Boolean(get('prize').image_url), to: '/admin/contenus?section=prize' },
       { id: 'tv', label: 'Renseigner la chaîne YouTube de Musau TV', done: Boolean((get('tv').channel_id || '').trim()), to: '/admin/contenus?section=tv' },
       { id: 'social', label: 'Ajouter au moins un réseau social', done: Boolean(contact.facebook || contact.instagram || contact.linkedin), to: '/admin/contenus?section=contact' },
