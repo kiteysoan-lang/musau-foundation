@@ -51,9 +51,19 @@ create table if not exists public.messages (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.push_subscriptions (
+  endpoint text primary key check (endpoint ~ '^https://'),
+  client_id uuid not null,
+  p256dh text not null,
+  auth text not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
 create index if not exists idx_projects_status on public.projects(status);
 create index if not exists idx_posts_created on public.posts(created_at desc);
 create index if not exists idx_messages_read on public.messages(is_read);
+create index if not exists idx_push_subscriptions_client on public.push_subscriptions(client_id);
 
 -- ---------------------------------------------------------------------
 -- 2. FONCTIONS & TRIGGERS
@@ -117,6 +127,9 @@ alter table public.profiles enable row level security;
 alter table public.projects enable row level security;
 alter table public.posts enable row level security;
 alter table public.messages enable row level security;
+alter table public.push_subscriptions enable row level security;
+revoke all on public.push_subscriptions from public, anon, authenticated;
+grant all on public.push_subscriptions to service_role;
 
 -- PROFILES : chacun lit son profil, les admins lisent et gèrent tout.
 -- Aucun utilisateur ne peut modifier son propre rôle (seuls les admins le peuvent).
@@ -460,4 +473,4 @@ notify pgrst, 'reload schema';
 
 -- Vérification : le résultat doit afficher exists = true pour chaque table
 select t as table_name, to_regclass('public.' || t) is not null as exists
-from unnest(array['profiles','projects','posts','messages','site_content','events','videos','gallery_photos']) as t;
+from unnest(array['profiles','projects','posts','messages','push_subscriptions','site_content','events','videos','gallery_photos']) as t;

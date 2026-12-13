@@ -7,7 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['logo.jpeg', 'icons/icon-192.png', 'icons/icon-512.png'],
+      includeAssets: ['logo.jpeg', 'icons/icon-192.png', 'icons/icon-512.png', 'push-notifications.js'],
       manifest: {
         name: 'Fondation Musau ASBL',
         short_name: 'Musau',
@@ -26,6 +26,7 @@ export default defineConfig({
         ],
       },
       workbox: {
+        importScripts: ['push-notifications.js'],
         globPatterns: ['**/*.{js,css,html,png,jpg,jpeg,webp,svg,ico,woff2}'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api/],

@@ -15,7 +15,7 @@ npm run dev
 1. Créez un projet sur https://supabase.com
 2. Ouvrez **SQL Editor** et exécutez tout le fichier `supabase/schema.sql`
    (tables, triggers, RLS, bucket Storage `media`, contenus éditables).
-   Si la base existait déjà, exécutez dans l'ordre `supabase/002_site_content.sql`, `supabase/003_site_content_data.sql`, `supabase/004_events_videos.sql`, `supabase/005_gallery.sql` et `supabase/006_maman_assistant.sql`.
+   Si la base existait déjà, exécutez dans l'ordre `supabase/002_site_content.sql`, `supabase/003_site_content_data.sql`, `supabase/004_events_videos.sql`, `supabase/005_gallery.sql`, `supabase/006_maman_assistant.sql` et `supabase/007_push_notifications.sql`.
 3. **Authentication > Users > Add user** : créez le compte administrateur.
 4. Promouvez-le :
    ```sql
@@ -114,6 +114,28 @@ supabase functions deploy ecrire-a-maman --no-verify-jwt
 applique une limite de requêtes par adresse réseau hachée; gardez les clés API uniquement dans les secrets
 Supabase. L’assistant s’appuie sur les rubriques publiques enregistrées dans le site et ne conserve pas
 l’historique de la conversation dans la base.
+
+### Notifications sur l’application installée
+
+Les personnes qui ont installé l’application peuvent activer les notifications depuis le bouton en forme de cloche. Le navigateur demande leur autorisation ; aucune notification n’est envoyée avant leur accord. La publication d’une nouvelle actualité ou d’un événement (y compris le passage d’un brouillon à publié) déclenche une notification.
+
+Pour activer l’envoi :
+
+1. Sur une base existante, exécutez `supabase/007_push_notifications.sql` dans le SQL Editor. Le schéma complet `supabase/schema.sql` inclut également cette table.
+2. Générez une paire de clés VAPID avec `npx web-push generate-vapid-keys`. Ajoutez la clé publique dans `VITE_VAPID_PUBLIC_KEY` du `.env` local et des variables d’environnement de l’hébergeur web.
+3. Configurez les secrets et déployez la fonction côté serveur :
+
+   ```bash
+   supabase secrets set VAPID_PUBLIC_KEY=VOTRE_CLE_PUBLIQUE
+   supabase secrets set VAPID_PRIVATE_KEY=VOTRE_CLE_PRIVEE
+   supabase secrets set VAPID_SUBJECT=mailto:contact@musau-foundation.org
+   supabase functions deploy push-notifications
+   ```
+
+   La clé publique VAPID utilisée par le site et la fonction doit être la même. Ne mettez jamais la clé privée dans le frontend. `RATE_LIMIT_SECRET` doit aussi être configuré pour limiter les demandes d’abonnement.
+4. Recompilez et redéployez le site, puis ouvrez l’application installée, touchez la cloche et autorisez les notifications. Le bouton n’apparaît que dans l’application installée et sur les appareils compatibles.
+
+Les utilisateurs peuvent désactiver les notifications avec le même bouton. La suppression d’un abonnement expiré est automatique. Si l’envoi push échoue après la publication, l’article ou l’événement reste publié et l’administration affiche le problème.
 
 ## Charte graphique
 

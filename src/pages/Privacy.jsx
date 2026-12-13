@@ -80,6 +80,19 @@ export default function Privacy() {
           </section>
 
           <section>
+            <h2 className="text-2xl font-bold text-navy-800">Notifications de l’application</h2>
+            <p className="mt-3 leading-relaxed">
+              Si vous installez l’application et activez les notifications, le navigateur enregistre un identifiant
+              technique d’abonnement et les clés nécessaires à l’envoi sécurisé des notifications. Ces informations
+              sont stockées dans Supabase et utilisées uniquement pour envoyer les actualités et événements publiés.
+              Le titre et un court résumé publics sont transmis au service de notifications du navigateur et peuvent
+              apparaître sur l’écran verrouillé. L’activation est facultative et nécessite votre autorisation.
+              Vous pouvez désactiver les notifications depuis le même bouton dans l’application ; les abonnements
+              expirés sont supprimés lors des tentatives d’envoi.
+            </p>
+          </section>
+
+          <section>
             <h2 className="text-2xl font-bold text-navy-800">Conservation et demandes</h2>
             <p className="mt-3 leading-relaxed">
               Les messages sont conservés dans l’outil d’administration le temps nécessaire à leur traitement et à

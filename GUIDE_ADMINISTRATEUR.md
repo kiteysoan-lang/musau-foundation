@@ -133,11 +133,11 @@ Ouvrez **Contenu → Actualités** pour créer ou modifier un article. Vous pouv
 - Décochez cette option pour le conserver comme brouillon.
 - Utilisez l’action de publication sur une fiche existante pour publier ou dépublier l’article.
 
-Relisez le titre, le résumé et le contenu avant publication.
+Relisez le titre, le résumé et le contenu avant publication. Les utilisateurs qui ont installé l’application et activé les notifications sont avertis lorsqu’une actualité est publiée. L’administration indique si les notifications ont été envoyées ; la publication reste effective même si l’envoi échoue.
 
 ### Événements
 
-Ouvrez **Contenu → Événements**, puis **Ajouter un événement**. Renseignez au minimum le titre et la date de début. Vous pouvez aussi ajouter une date de fin, un lieu, une description, un lien d’information ou d’inscription et une image. Vérifiez l’état publié avant d’enregistrer.
+Ouvrez **Contenu → Événements**, puis **Ajouter un événement**. Renseignez au minimum le titre et la date de début. Vous pouvez aussi ajouter une date de fin, un lieu, une description, un lien d’information ou d’inscription et une image. Vérifiez l’état publié avant d’enregistrer. La publication d’un événement envoie également une notification aux utilisateurs qui l’ont activée.
 
 Les événements à venir publiés sont présentés sur le site. Les événements passés sont conservés dans la section des événements passés.
 
@@ -147,7 +147,7 @@ Ouvrez **Contenu → Galerie photos** pour ajouter des photos à la galerie du P
 
 - Saisissez une légende si nécessaire ; elle est enregistrée quand vous quittez le champ.
 - Utilisez les flèches pour changer l’ordre des photos.
-- Utilisez l’icône de suppression pour retirer une photo de la galerie. Le fichier source reste disponible pour être réutilisé.
+- Utilisez l’icône de suppression pour retirer une photo de la galerie. Le fichier source est conservé s’il est aussi utilisé par un autre contenu du site.
 
 ### Musau TV
 

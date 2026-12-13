@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Loader2, Pencil, Plus, Trash2 } from 'lucide-react';
 import { deleteImageByUrl, supabase, uploadImage } from '../../lib/supabaseClient';
 import { errorMessage, formatDate, formatTime, isHttpUrl, toLocalInput } from '../../lib/utils';
+import { getPushNotificationMessage, notifyPublishedContent } from '../../lib/pushNotifications';
 import { useAuth } from '../../context/AuthContext';
 import Modal from '../../components/Modal';
 import ConfirmDialog from '../../components/ConfirmDialog';
@@ -107,6 +108,7 @@ export default function ManageEvents() {
     try {
       const oldUrl = editing?.image_url || null;
       let image_url = oldUrl;
+      let eventId = editing?.id;
       if (file) image_url = await uploadImage(file, 'events');
       else if (selectedImageUrl) image_url = selectedImageUrl;
       else if (imageRemoved) image_url = null;
@@ -126,12 +128,19 @@ export default function ManageEvents() {
         const { error: err } = await supabase.from('events').update(payload).eq('id', editing.id);
         if (err) throw err;
         if (oldUrl && oldUrl !== image_url) await deleteImageByUrl(oldUrl);
-        setNotice('Événement modifié.');
       } else {
-        const { error: err } = await supabase.from('events').insert({ ...payload, created_by: user?.id });
+        const { data, error: err } = await supabase.from('events')
+          .insert({ ...payload, created_by: user?.id })
+          .select('id')
+          .single();
         if (err) throw err;
-        setNotice('Événement ajouté.');
+        eventId = data.id;
       }
+      const becamePublished = payload.published && (!editing || !editing.published);
+      const notificationMessage = becamePublished
+        ? ` ${getPushNotificationMessage(await notifyPublishedContent('event', eventId))}`
+        : '';
+      setNotice(`${editing ? 'Événement modifié.' : 'Événement ajouté.'}${notificationMessage}`);
       setModalOpen(false);
       await load();
     } catch (err) {

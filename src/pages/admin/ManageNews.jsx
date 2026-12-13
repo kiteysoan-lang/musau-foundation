@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Eye, EyeOff, Loader2, Pencil, Plus, Trash2 } from 'lucide-react';
 import { deleteImageByUrl, supabase, uploadImage } from '../../lib/supabaseClient';
 import { errorMessage, formatDate, slugify } from '../../lib/utils';
+import { getPushNotificationMessage, notifyPublishedContent } from '../../lib/pushNotifications';
 import { useAuth } from '../../context/AuthContext';
 import Modal from '../../components/Modal';
 import ConfirmDialog from '../../components/ConfirmDialog';
@@ -27,6 +28,7 @@ export default function ManageNews() {
   const [imageRemoved, setImageRemoved] = useState(false);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState('');
+  const [publishingId, setPublishingId] = useState(null);
 
   const [toDelete, setToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
@@ -97,6 +99,7 @@ export default function ManageNews() {
     try {
       let image_url = editing?.image_url || null;
       const oldUrl = editing?.image_url || null;
+      let postId = editing?.id;
       if (file) image_url = await uploadImage(file, 'posts');
       else if (selectedImageUrl) image_url = selectedImageUrl;
       else if (imageRemoved) image_url = null;
@@ -118,12 +121,19 @@ export default function ManageNews() {
         const { error: err } = await supabase.from('posts').update(payload).eq('id', editing.id);
         if (err) throw err;
         if (oldUrl && oldUrl !== image_url) await deleteImageByUrl(oldUrl);
-        setNotice('Article modifié.');
       } else {
-        const { error: err } = await supabase.from('posts').insert({ ...payload, author_id: user?.id });
+        const { data, error: err } = await supabase.from('posts')
+          .insert({ ...payload, author_id: user?.id })
+          .select('id')
+          .single();
         if (err) throw err;
-        setNotice('Article publié.');
+        postId = data.id;
       }
+      const becamePublished = payload.published && (!editing || !editing.published);
+      const notificationMessage = becamePublished
+        ? ` ${getPushNotificationMessage(await notifyPublishedContent('post', postId))}`
+        : '';
+      setNotice(`${payload.published ? (editing ? 'Article modifié.' : 'Article publié.') : 'Article enregistré en brouillon.'}${notificationMessage}`);
       setModalOpen(false);
       await load();
     } catch (err) {
@@ -134,13 +144,20 @@ export default function ManageNews() {
   };
 
   const togglePublished = async (post) => {
+    if (publishingId) return;
+    setPublishingId(post.id);
     try {
       const { error: err } = await supabase.from('posts').update({ published: !post.published }).eq('id', post.id);
       if (err) throw err;
       setItems((list) => list.map((p) => (p.id === post.id ? { ...p, published: !p.published } : p)));
-      setNotice(post.published ? 'Article passé en brouillon.' : 'Article publié.');
+      const notificationMessage = post.published
+        ? ''
+        : ` ${getPushNotificationMessage(await notifyPublishedContent('post', post.id))}`;
+      setNotice(`${post.published ? 'Article passé en brouillon.' : 'Article publié.'}${notificationMessage}`);
     } catch (err) {
       setError(errorMessage(err));
+    } finally {
+      setPublishingId(null);
     }
   };
 
@@ -210,7 +227,7 @@ export default function ManageNews() {
                     <td className="px-4 py-3 text-slate-600">{formatDate(p.created_at)}</td>
                     <td className="px-4 py-3">
                       <div className="flex justify-end gap-1">
-                        <button onClick={() => togglePublished(p)} className="rounded-md p-2 text-slate-600 hover:bg-mist" aria-label={p.published ? `Dépublier ${p.title}` : `Publier ${p.title}`}>
+                        <button onClick={() => togglePublished(p)} disabled={Boolean(publishingId)} className="rounded-md p-2 text-slate-600 hover:bg-mist disabled:opacity-50" aria-label={p.published ? `Dépublier ${p.title}` : `Publier ${p.title}`}>
                           {p.published ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                         </button>
                         <button onClick={() => openEdit(p)} className="rounded-md p-2 text-navy-700 hover:bg-navy-50" aria-label={`Modifier ${p.title}`}><Pencil className="h-4 w-4" /></button>
