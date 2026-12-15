@@ -92,7 +92,12 @@ export default function ManageNews() {
   const onSubmit = async (e) => {
     e.preventDefault();
     setFormError('');
-    if (form.title.trim().length < 3) return setFormError('Le titre doit contenir au moins 3 caractères.');
+    if (form.title.trim().length < 3 || form.title.trim().length > 30) {
+      return setFormError('Le titre doit contenir entre 3 et 30 caractères.');
+    }
+    if (form.excerpt.trim().length > 80) {
+      return setFormError("L’introduction ne peut pas dépasser 80 caractères.");
+    }
     if (form.content.trim().length < 20) return setFormError("Le contenu de l'article est trop court.");
 
     setSaving(true);
@@ -111,7 +116,7 @@ export default function ManageNews() {
       const payload = {
         title: form.title.trim(),
         slug,
-        excerpt: form.excerpt.trim() || form.content.trim().slice(0, 160),
+        excerpt: form.excerpt.trim() || form.content.trim().slice(0, 80),
         content: form.content.trim(),
         published: form.published,
         image_url,
@@ -246,11 +251,13 @@ export default function ManageNews() {
         <form onSubmit={onSubmit} className="space-y-5" noValidate>
           <div>
             <label htmlFor="title" className="label">Titre</label>
-            <input id="title" name="title" className="input" value={form.title} onChange={onChange} maxLength={200} required />
+            <input id="title" name="title" className="input" value={form.title} onChange={onChange} maxLength={30} required />
+            <p className="mt-1 text-xs text-slate-500">{form.title.length}/30 caractères</p>
           </div>
           <div>
-            <label htmlFor="excerpt" className="label">Résumé (facultatif)</label>
-            <textarea id="excerpt" name="excerpt" rows={2} className="input" value={form.excerpt} onChange={onChange} maxLength={300} placeholder="Affiché dans la liste des actualités. Généré automatiquement si vide." />
+            <label htmlFor="excerpt" className="label">Introduction / résumé (facultatif, 80 caractères maximum)</label>
+            <textarea id="excerpt" name="excerpt" rows={2} className="input" value={form.excerpt} onChange={onChange} maxLength={80} placeholder="Affiché dans la liste des actualités. Généré automatiquement si vide." />
+            <p className="mt-1 text-xs text-slate-500">{form.excerpt.length}/80 caractères</p>
           </div>
           <div>
             <label htmlFor="content" className="label">Contenu</label>

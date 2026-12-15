@@ -131,7 +131,7 @@ Choisissez le statut correspondant à la situation du projet, par exemple **En c
 
 ### Actualités
 
-Ouvrez **Contenu → Actualités** pour créer ou modifier un article. Vous pouvez saisir le titre, le résumé, le contenu et une photo.
+Ouvrez **Contenu → Actualités** pour créer ou modifier un article. Le titre doit contenir au maximum **30 caractères** et l’introduction / le résumé au maximum **80 caractères**. Si vous laissez le résumé vide, il est généré à partir du début du contenu et limité à 80 caractères. Vous pouvez aussi ajouter une photo.
 
 - Cochez **Publier immédiatement** pour rendre l’article public à l’enregistrement.
 - Décochez cette option pour le conserver comme brouillon.
