@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, Loader2 } from 'lucide-react';
+import SiteLogo from '../../components/SiteLogo';
 import { useAuth } from '../../context/AuthContext';
 import { errorMessage, isValidEmail } from '../../lib/utils';
 import { isSupabaseConfigured } from '../../lib/supabaseClient';
@@ -48,7 +49,7 @@ export default function Login() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-navy-900 px-4 py-10">
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
-        <img src="/logo.jpeg" alt="Fondation Musau" className="mx-auto h-24 w-auto" />
+        <SiteLogo alt="Fondation Musau" className="mx-auto h-24 w-auto" />
         <h1 className="mt-4 text-3xl font-extrabold text-navy-800">Espace administration</h1>
         <p className="mt-1 text-sm text-slate-600">Connectez-vous pour gérer le contenu du site.</p>
 

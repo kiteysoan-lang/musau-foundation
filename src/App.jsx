@@ -34,10 +34,11 @@ const ManageTeam = lazy(() => import('./pages/admin/ManageTeam'));
 const ManageGallery = lazy(() => import('./pages/admin/ManageGallery'));
 const ManageEvents = lazy(() => import('./pages/admin/ManageEvents'));
 const ManageVideos = lazy(() => import('./pages/admin/ManageVideos'));
+const ManageLogo = lazy(() => import('./pages/admin/ManageLogo'));
 
 function PublicLayout() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="public-site flex min-h-screen flex-col">
       <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">
         Aller au contenu
       </a>
@@ -87,6 +88,7 @@ export default function App() {
             }
           >
             <Route index element={<Dashboard />} />
+            <Route path="logo" element={<ManageLogo />} />
             <Route path="contenus" element={<ManageContent />} />
             <Route path="banniere" element={<ManageHeroSlides />} />
             <Route path="axes" element={<ManageAxes />} />

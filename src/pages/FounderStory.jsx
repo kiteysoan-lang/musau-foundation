@@ -4,6 +4,7 @@ import { useSiteContent } from '../hooks/useSiteContent';
 import EditShortcut from '../components/EditShortcut';
 import PageHeader from '../components/PageHeader';
 import { Spinner } from '../components/Spinner';
+import SiteLogo from '../components/SiteLogo';
 
 export default function FounderStory() {
   const { content, loading } = useSiteContent('founder');
@@ -42,7 +43,7 @@ export default function FounderStory() {
                   <img src={content.image_url} alt={content.title} className="aspect-[4/5] w-full bg-white object-contain p-3" />
                 ) : (
                   <div className="flex aspect-[4/5] items-center justify-center bg-white p-8">
-                    <img src="/logo.jpeg" alt="Logo Fondation Musau" className="w-full object-contain opacity-90" />
+                    <SiteLogo alt="Logo Fondation Musau" className="w-full object-contain opacity-90" />
                   </div>
                 )}
                 <div className="p-6">

@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabaseClient';
+import SiteLogo from './SiteLogo';
 
 const NAV = [
   { group: null, items: [{ to: '/admin', label: 'Tableau de bord', icon: LayoutDashboard, end: true }] },
@@ -14,6 +15,7 @@ const NAV = [
     items: [
       { to: '/admin/contenus?section=home_extra', sectionKey: 'home_extra', label: "Accueil : textes et appels à l'action", icon: Home },
       { to: '/admin/contenus?section=write_to_maman', sectionKey: 'write_to_maman', label: 'Bouton « Écrire à Maman »', icon: MessageCircle },
+      { to: '/admin/logo', label: 'Logo du portail', icon: Images },
       { to: '/admin/banniere', label: "Accueil : bannière", icon: PanelsTopLeft },
       { to: '/admin/axes', label: "Accueil : axes d’intervention", icon: Target },
       { to: '/admin/contenus?section=about', sectionKey: 'about', label: 'À propos', icon: Users },
@@ -244,7 +246,7 @@ export default function AdminLayout() {
           <div className="sticky top-11 flex h-[calc(100vh-2.75rem)] flex-col overflow-y-auto bg-navy-900">
             {!collapsed && (
               <Link to="/admin" className="m-3 block rounded-md bg-white p-1.5" aria-label="Administration Fondation Musau">
-                <img src="/logo.jpeg" alt="Fondation Musau" className="mx-auto h-14 w-auto" />
+                <SiteLogo alt="Fondation Musau" className="mx-auto h-14 w-auto" />
               </Link>
             )}
             <div className="flex-1"><SidebarNav collapsed={collapsed} unread={unread} /></div>
@@ -268,7 +270,7 @@ export default function AdminLayout() {
                 <X className="h-5 w-5" />
               </button>
               <Link to="/admin" className="m-3 block w-40 rounded-md bg-white p-1.5">
-                <img src="/logo.jpeg" alt="Fondation Musau" className="mx-auto h-14 w-auto" />
+                <SiteLogo alt="Fondation Musau" className="mx-auto h-14 w-auto" />
               </Link>
               <SidebarNav collapsed={false} unread={unread} onNavigate={() => setMobileOpen(false)} />
             </div>

@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 @layer base {
+  .public-site :where(*) { border-radius: 0 !important; }
+  .public-site :where(.team-member-photo) { border-radius: 50% !important; }
+
   @keyframes hero-enter {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }

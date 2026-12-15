@@ -8,6 +8,7 @@ import { getLegacyHomeAxes } from '../lib/defaultContent';
 import ProjectCard from '../components/ProjectCard';
 import EventCard from '../components/EventCard';
 import FounderSection from '../components/FounderSection';
+import SiteLogo from '../components/SiteLogo';
 import EditShortcut from '../components/EditShortcut';
 import Watermark from '../components/Watermark';
 import HeroSlider from '../components/HeroSlider';
@@ -175,7 +176,7 @@ export default function Home() {
                     {content.image_url ? (
                       <img src={content.image_url} alt={content.title} loading="lazy" className="h-full w-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03]" />
                     ) : (
-                      <img src="/logo.jpeg" alt="Fondation Musau" loading="lazy" className="max-h-full max-w-full object-contain p-8" />
+                      <SiteLogo alt="Fondation Musau" className="max-h-full max-w-full object-contain p-8" />
                     )}
                   </div>
                 </Link>

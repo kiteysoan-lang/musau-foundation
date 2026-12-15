@@ -43,20 +43,20 @@ export default function Team() {
           )}
 
           {members.length === 0 ? (
-            <div className="mx-auto max-w-xl rounded-2xl bg-white px-6 py-12 text-center shadow-sm">
+            <div className="mx-auto max-w-xl bg-white px-6 py-12 text-center shadow-sm">
               <Users className="mx-auto h-10 w-10 text-navy-600" aria-hidden="true" />
               <p className="mt-4 text-slate-600">La présentation de notre équipe sera bientôt disponible.</p>
             </div>
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {members.map((member) => (
-                <article key={member.id || member.name} className="overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow hover:shadow-lg">
-                  <div className="aspect-[4/5] overflow-hidden bg-slate-100">
+                <article key={member.id || member.name} className="overflow-hidden bg-white shadow-sm transition-shadow hover:shadow-lg">
+                  <div className="flex justify-center bg-slate-100 py-6">
                     <img
                       src={member.image_url}
                       alt={`Portrait de ${member.name}`}
                       loading="lazy"
-                      className="h-full w-full object-contain p-2"
+                      className="team-member-photo h-36 w-36 rounded-full object-cover sm:h-40 sm:w-40"
                     />
                   </div>
                   <div className="p-5 text-center">

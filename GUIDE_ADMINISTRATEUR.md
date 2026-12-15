@@ -29,6 +29,10 @@ Le menu latéral est organisé en trois groupes :
 
 Sur ordinateur, le menu latéral peut être réduit avec **Réduire le menu**. Sur téléphone, ouvrez-le avec le bouton de menu en haut de l’écran.
 
+### Changer le logo du portail
+
+Dans **Pages → Logo du portail**, sélectionnez une image déjà stockée, saisissez son URL directe ou téléversez un nouveau fichier, puis cliquez sur **Enregistrer le logo**. Le nouveau logo s’affiche dans l’en-tête et le pied de page du portail ainsi que dans les emplacements de logo intégrés au site. **Retirer l’image** rétablit le logo par défaut. Cette option ne modifie pas les icônes de l’application installée ni son icône dans l’onglet du navigateur.
+
 ## 2. Comprendre le tableau de bord
 
 Le tableau de bord donne un aperçu des projets, articles, événements, vidéos et messages récents. Il comprend également :

@@ -68,6 +68,8 @@ comme contenu initial ; les axes sont enregistrés dans `site_content` (clé `ho
 
 Dans les champs photo de l'administration, les administrateurs peuvent choisir un visuel déjà présent dans le bucket `media`, saisir une URL directe publique (par exemple une URL d’image Facebook) ou téléverser une nouvelle image. La sélection d’une image existante ou d’une URL ne copie pas le fichier dans Storage. Les liens de publication Facebook ne sont pas des liens directs d’image et les URL de photos peuvent expirer.
 
+Le logo affiché dans l’en-tête, le pied de page et les emplacements de marque du portail se modifie dans **Pages → Logo du portail** (`/admin/logo`). Le réglage est stocké dans `site_content` (clé `site_settings`) et n’exige aucune migration SQL. Les icônes de l’application installée et l’icône d’onglet restent des fichiers statiques à remplacer dans `public/icons/`.
+
 Les photos de contenu sont affichées en entier dans leurs cadres, sans recadrage. Sur l'accueil,
 la rubrique « Nos dernières actions » présente les trois projets réalisés les plus récents pour lesquels
 une photo a été renseignée. Le bouton « Installer l'application » est proposé dans la barre de navigation

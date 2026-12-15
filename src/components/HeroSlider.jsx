@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import EditShortcut from './EditShortcut';
+import SiteLogo from './SiteLogo';
 
 export default function HeroSlider({ slides }) {
   const activeSlides = slides.filter((slide) => slide.enabled !== false);
@@ -62,7 +63,7 @@ export default function HeroSlider({ slides }) {
         <div className="relative z-10 max-w-3xl">
           <EditShortcut section="hero_slides" className="mb-4" />
           <div className="mb-8 inline-flex items-center gap-3 rounded-xl bg-white px-3 py-2 shadow-lg shadow-navy-950/10">
-            <img src="/logo.jpeg" alt="Fondation Musau" className="h-11 w-auto max-w-[190px] object-contain sm:h-14" />
+            <SiteLogo alt="Fondation Musau" className="h-11 w-auto max-w-[190px] object-contain sm:h-14" />
           </div>
 
           <div key={slide.id || index} className="animate-[hero-enter_.55s_ease-out_both]">

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone, Facebook, Instagram, Linkedin } from 'lucide-react';
 import { useSiteContent } from '../hooks/useSiteContent';
+import SiteLogo from './SiteLogo';
 
 const isUrl = (v) => typeof v === 'string' && /^https?:\/\//i.test(v.trim());
 
@@ -19,7 +20,7 @@ export default function Footer() {
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-1">
           <div className="inline-block rounded-xl bg-white p-2">
-            <img src="/logo.jpeg" alt="Musau Foundation - Handicap's Helping Hands" className="h-20 w-auto" />
+            <SiteLogo alt="Musau Foundation - Handicap's Helping Hands" className="h-20 w-auto" />
           </div>
           <p className="mt-4 text-sm leading-relaxed text-navy-200">{c.footer_text}</p>
         </div>

@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { CalendarDays, ChevronDown, Heart, Menu, Newspaper, Tv, X } from 'lucide-react';
 import InstallAppButton from './InstallAppButton';
 import PushNotificationsButton from './PushNotificationsButton';
+import SiteLogo from './SiteLogo';
 
 const mainLinks = [
   { to: '/', label: 'Accueil', end: true },
@@ -150,7 +151,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       <nav className="container-page flex h-[72px] items-center justify-between" aria-label="Navigation principale">
         <Link to="/" aria-label="Fondation Musau - Accueil" className="shrink-0">
-          <img src="/logo.jpeg" alt="Musau Foundation - Handicap's Helping Hands" className="h-16 w-auto" />
+          <SiteLogo alt="Musau Foundation - Handicap's Helping Hands" className="h-16 w-auto" />
         </Link>
 
         <div className="hidden items-center gap-1 xl:flex">
